@@ -88,3 +88,21 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
   `topLanguages`; siguen contando en `publicRepos` y pueden estar fijados. Distinto de `hiddenRepos`,
   que los borra de todo. Opcional para que las configuraciones existentes sigan siendo válidas.
 - **Mensajes de commit:** se usa `messageHeadline` tal como lo da GitHub (recorta con "…" los largos).
+
+## Implementación (fase 4)
+- **Workflow único `deploy.yml`:** push a `main`, cron diario `17 6 * * *` y `workflow_dispatch`.
+  Job `build` (pruebas → build → artefacto) y job `deploy` (`deploy-pages`). Concurrency `pages`
+  sin cancelar el despliegue en curso.
+- **Permisos por job y nada a nivel global** (`permissions: {}`): `build` solo lee (`contents`,
+  `actions`, `checks`); `deploy` tiene `pages: write` + `id-token: write`. El checkout no guarda
+  credenciales (`persist-credentials: false`).
+- **Token:** `secrets.PORTFOLIO_TOKEN || github.token`. `PORTFOLIO_TOKEN` es opcional y solo se crea
+  si el diagnóstico demuestra que `github.token` no alcanza.
+- **`--probe` solo a mano** (input `diagnostico`, boolean, por defecto false), antes del build y con
+  `continue-on-error`: el diagnóstico nunca impide el despliegue. Imprime la fuente del token
+  (`PORTFOLIO_TOKEN` o `github.token`), nunca su valor.
+- **Logs públicos:** sin `SITE_CONFIG` válida, `--probe` no imprime ningún nombre de repo (no sabe
+  cuáles están ocultos). Con ella, solo los públicos no ocultos. El workflow le pasa `SITE_CONFIG`.
+- **En CI el build es estricto:** `WEB3FORMS_KEY` obligatoria si `contact` está visible y los PDF del
+  CV obligatorios si `cv.mode` ≠ `off`. Hasta la fase 6 (CV), `cv.mode` debe ser `off`.
+- **Acciones por etiqueta mayor** (`@v4`, `@v5`, `@v3`); fijarlas por SHA se evalúa en la fase 5.

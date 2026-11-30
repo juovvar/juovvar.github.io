@@ -2,5 +2,175 @@
 
 Portafolio de Juan José Oviedo Varona: https://juovvar.github.io
 
-Landing estática que se actualiza sola a partir de mi actividad pública en GitHub.
-En construcción: ver `CLAUDE.md` y `docs/decisions.md`.
+Landing estática que se actualiza sola a partir de mi actividad pública en GitHub. Muestra los
+repos fijados, los lenguajes más usados y los últimos commits, con un formulario de contacto.
+Funciona sin JavaScript (versión en inglés), no carga nada de terceros y es compatible con
+bloqueadores de anuncios.
+
+## Cómo funciona
+
+```
+site/  ──┐
+         ├─ scripts/build_data.py ──► _site/ ──► GitHub Pages
+API de GitHub (GraphQL) + SITE_CONFIG
+```
+
+- `site/` es la fuente: HTML, CSS y JS sin frameworks, fuentes IBM Plex autoalojadas y textos
+  en `site/i18n/`.
+- `scripts/build_data.py` consulta la API, aplica `SITE_CONFIG` y arma `_site/` de forma
+  atómica. Escribe los datos en `_site/index.html` como
+  `<script type="application/json" id="portfolio-data">` y rellena la versión sin JS.
+- `.github/workflows/deploy.yml` hace el despliegue. Se ejecuta en cada push a `main`, a diario
+  a las 06:17 UTC y a mano (con la opción de diagnóstico). Pasos: pruebas → build → Pages.
+- `_site/` no se sube nunca al repo.
+
+> GitHub desactiva los workflows programados tras **60 días sin actividad** en el repo. Si el
+> portafolio deja de actualizarse, reactívalo en Actions → Deploy → "Enable workflow".
+
+## Puesta en marcha
+
+### 1. Pages
+Settings → Pages → Build and deployment → **Source: GitHub Actions**.
+
+### 2. Variables de Actions
+Settings → Secrets and variables → Actions → pestaña **Variables**:
+
+| Variable | Obligatoria | Contenido |
+|---|---|---|
+| `SITE_CONFIG` | Sí | JSON con el esquema de abajo. Si es inválido, el build falla. |
+| `WEB3FORMS_KEY` | Si `contact` está visible | Clave de acceso de [Web3Forms](https://web3forms.com). Es pública por diseño (va en el HTML). |
+
+`SITE_CONFIG`:
+
+```json
+{
+  "hiddenRepos": [],
+  "sections": { "activity": true, "contact": true },
+  "cv": { "mode": "off" },
+  "activityExclude": []
+}
+```
+
+| Clave | Tipo | Efecto |
+|---|---|---|
+| `hiddenRepos` | lista de nombres | El repo no aparece en **ningún** dato publicado: proyectos, lenguajes, commits ni número de repos. |
+| `sections.activity` / `sections.contact` | `true` / `false` | Muestra u oculta la sección. Las visibles se renumeran. "Proyectos" siempre se muestra. |
+| `cv.mode` | `"off"` / `"manual"` / `"auto"` | `off`: sin botón ni PDF. `manual`/`auto`: exige `site/assets/cv/Juan-Jose-Oviedo-CV-EN.pdf` y `-ES.pdf`; si faltan, el build falla. |
+| `activityExclude` | lista de nombres (opcional, `[]` por defecto) | Quita el repo solo de "commits recientes" y de los lenguajes. Sigue contando en el número de repos y puede estar fijado. |
+
+Las claves son exactas: una clave desconocida o un tipo incorrecto hacen fallar el build.
+
+### 3. Token (opcional): `PORTFOLIO_TOKEN`
+Por defecto el workflow usa el `github.token` del propio workflow. Si existe el secret
+`PORTFOLIO_TOKEN`, se usa ese en su lugar (`secrets.PORTFOLIO_TOKEN || github.token`). Para
+saber si hace falta, mira la sección [Diagnóstico](#diagnóstico-del-token---probe).
+
+## Cada proyecto: `.github/portfolio.json`
+Los proyectos son los **repos fijados** en el perfil de GitHub, en su orden (el primero es el
+destacado). Cada uno puede llevar `.github/portfolio.json` en su rama por defecto:
+
+```json
+{
+  "name": "Bitácora Cafetera",
+  "description_en": "Traceability system for coffee from small-scale producers…",
+  "stack": ["Python", "Flask", "MongoDB Atlas", "JavaScript"]
+}
+```
+
+- **Todas las claves son opcionales**, pero solo se admiten estas tres. Si el JSON está mal
+  formado o trae otra clave, el build falla (no se publican datos a medias).
+- Sin `name` se usa el nombre del repo. La descripción en español es la del repo en GitHub, y la
+  inglesa es `description_en` (si falta, se usa la española).
+- Sin `stack` se usan los topics del repo (sin `html`, `css` ni `pytest`, con los nombres de
+  `scripts/stack_names.py`). Si tampoco hay topics, se usan sus lenguajes.
+- La demo es el campo "Website" del repo. Si falta el esquema se antepone `https://`; solo se
+  aceptan http y https.
+- La licencia y el estado de CI (GitHub Actions) salen del propio repo.
+
+## Diagnóstico del token (`--probe`)
+`build_data.py --probe` hace las mismas consultas que el build e informa, por repo fijado, qué
+campos pudo leer. No imprime descripciones, textos, mensajes de commit, ids ni el token. Los
+repos privados y los de `hiddenRepos` salen como `pinned[n] (omitido)`. Si `SITE_CONFIG` falta o
+es inválida, no muestra ningún nombre.
+
+**En Actions:** Actions → Deploy → Run workflow → marca **diagnostico** → Run. El paso
+"Diagnóstico del token" corre antes del build y nunca impide el despliegue. Su salida es
+**pública**, como todo log de un repo público.
+
+Ejemplo de salida:
+
+```
+Fuente del token: github.token
+Token: GITHUB_TOKEN · usuario: juovvar · SITE_CONFIG: válido
+pinnedItems: legible · 3 repos
+  pinned[1] trazabilidad-cafe-cauca: portfolio.json legible · history 10 commits · checkSuites 10 · workflowRun no (0)
+  …
+repositorios públicos: 6 · con history del autor: 6
+errores GraphQL: ninguno
+```
+
+**Cómo decidir si hace falta `PORTFOLIO_TOKEN`:**
+
+| Lo que ves con `github.token` | Significa | Qué hacer |
+|---|---|---|
+| `errores GraphQL: ninguno`, `pinnedItems: legible` con todos tus fijados, `portfolio.json legible` en los que lo tienen y las mismas cifras que con tu token personal | `github.token` alcanza | Nada. No crees el token. |
+| Errores como `FORBIDDEN en user.pinnedItems.nodes.defaultBranchRef…` o `NOT_FOUND en …checkSuites` | El token del workflow no puede leer algo de otros repos (típicamente el CI) | Crear `PORTFOLIO_TOKEN`. Sin él, el paso "Construir _site" falla con el mismo error. |
+| `portfolio.json error`, o `history 0 commits` en repos que sí tienen commits tuyos | Falta permiso de lectura de contenido | Crear `PORTFOLIO_TOKEN`. |
+| `workflowRun no (0)` en un repo que **sí** tiene ejecuciones de Actions recientes | No se puede leer el estado de CI | Crear `PORTFOLIO_TOKEN`. (Si el repo no usa Actions, `no (0)` es lo normal.) |
+| `No se pudo consultar: HTTP 401` | Token inválido o vencido | Renovar o borrar `PORTFOLIO_TOKEN`. |
+
+Para comparar, ejecuta el diagnóstico en local con tu token personal (ver
+[Desarrollo local](#desarrollo-local)). Si las cifras coinciden, `github.token` alcanza.
+
+### Crear `PORTFOLIO_TOKEN`
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+   Generate new token.
+2. **Token name:** `portfolio-build` · **Resource owner:** tu usuario.
+3. **Expiration:** como máximo **un año** (GitHub no deja más). Anota la fecha.
+4. **Repository access:** **Public repositories (read-only)**. Sin permisos adicionales: lo
+   público basta y así el token nunca ve repos privados.
+5. Genera y copia el token. Luego, en este repo: Settings → Secrets and variables → Actions →
+   pestaña **Secrets** → New repository secret → nombre `PORTFOLIO_TOKEN`.
+6. **Recordatorio de renovación:** pon un recordatorio en tu calendario una semana antes del
+   vencimiento (GitHub también avisa por correo). Al vencer, el build falla con
+   `HTTP 401: Bad credentials` y el sitio deja de actualizarse, pero el publicado sigue en
+   línea. Para renovar: Regenerate token en la misma página y reemplaza el valor del secret.
+
+## Desarrollo local
+Windows, PowerShell, Python 3.12 en `.venv`:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+
+# Pruebas (sin red; usan la grabación tests/fixtures/github_api.json)
+.venv\Scripts\python -m pytest
+
+# Build con la grabación y servidor local → http://localhost:8000  (?lang=es para español)
+.venv\Scripts\python scripts\build_data.py --fixture tests\fixtures\github_api.json
+.venv\Scripts\python -m http.server -d _site
+
+# Diagnóstico con tu token personal (fine-grained, solo lectura)
+$env:GH_RECORD_TOKEN = "<tu token>"       # no lo guardes en archivos
+# site_config.local.json = copia de tu SITE_CONFIG (*.local.json está en .gitignore)
+.venv\Scripts\python scripts\build_data.py --probe --config site_config.local.json
+
+# Volver a grabar la API real (revisa el resumen antes de reemplazar el fixture)
+.venv\Scripts\python scripts\build_data.py --record tests\fixtures\github_api.json
+```
+
+`--record` comprueba antes de escribir que la grabación no contenga el token ni repos privados.
+Solo guarda los cuerpos de las respuestas.
+
+Para las capturas comparadas con el mockup (opcional): instala `requirements-dev.txt` y
+`python -m playwright install chromium`, construye con
+`--data tests\fixtures\data.mockup.json` y ejecuta `scripts\dev\screenshots.py`.
+
+## Documentación
+- `CLAUDE.md`: reglas del proyecto.
+- `docs/decisions.md`: decisiones y su porqué.
+- `docs/design/`: mockups aprobados (fuente de verdad del diseño).
+
+## Licencia
+MIT: ver `LICENSE`. IBM Plex se distribuye bajo la SIL Open Font License
+(`site/assets/fonts/OFL.txt`).

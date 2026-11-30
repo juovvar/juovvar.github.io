@@ -357,6 +357,10 @@ def _commits(repo: dict) -> list:
 
 
 def probe_report(client: GitHubClient, login: str, hidden: set[str] | None) -> list[str]:
+    """hidden=None significa "no sé cuáles están ocultos": no se imprime ningún nombre.
+
+    La salida acaba en los logs de Actions, que en un repo público ve cualquiera.
+    """
     lines = []
     try:
         raw = client.fetch(login)
@@ -366,7 +370,7 @@ def probe_report(client: GitHubClient, login: str, hidden: set[str] | None) -> l
     lines.append(f"pinnedItems: {'legible' if 'pinnedItems' in raw['user'] else 'NO legible'} · {len(pinned)} repos")
     for i, repo in enumerate(pinned, 1):
         name = repo.get("name") or "?"
-        omit = repo.get("isPrivate") is not False or (hidden is not None and name.lower() in hidden)
+        omit = repo.get("isPrivate") is not False or hidden is None or name.lower() in hidden
         label = f"pinned[{i}] (omitido)" if omit else f"pinned[{i}] {name}"
         if "portfolio" not in repo:
             pj = "error"
@@ -392,7 +396,7 @@ def probe_report(client: GitHubClient, login: str, hidden: set[str] | None) -> l
     return lines
 
 
-def probe(login: str) -> int:
+def probe(login: str, config_raw: str | None) -> int:
     for var in ("GITHUB_TOKEN", "GH_RECORD_TOKEN"):
         if os.environ.get(var):
             break
@@ -400,10 +404,11 @@ def probe(login: str) -> int:
         raise BuildError("--probe necesita GITHUB_TOKEN o GH_RECORD_TOKEN.")
     hidden = None
     try:
-        hidden = {h.lower() for h in load_config(os.environ.get("SITE_CONFIG"))["hiddenRepos"]}
+        hidden = {h.lower() for h in load_config(config_raw)["hiddenRepos"]}
     except BuildError:
         pass
-    print(f"Token: {var} · usuario: {login} · SITE_CONFIG: {'sí' if hidden is not None else 'no (los ocultos no se omiten)'}")
+    cfg_note = "válido" if hidden is not None else "ausente o inválido (no se muestran nombres de repos)"
+    print(f"Token: {var} · usuario: {login} · SITE_CONFIG: {cfg_note}", flush=True)
     client = GitHubClient(UrllibTransport(os.environ[var]), tolerant=True)
     try:
         client.query("Pinned", "query Pinned($login: String!) { user(login: $login) { id } }", {"login": login})
@@ -677,7 +682,8 @@ def main(argv=None) -> int:
     login = resolve_login(args.login)
     try:
         if args.probe:
-            return probe(login)
+            return probe(login, args.config.read_text(encoding="utf-8") if args.config
+                         else os.environ.get("SITE_CONFIG"))
         if args.record:
             record(args.record, login)
             print(f"OK: grabación guardada en {args.record}")

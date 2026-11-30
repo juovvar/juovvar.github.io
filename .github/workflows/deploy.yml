@@ -1,0 +1,84 @@
+# Construye el portafolio con datos de la API de GitHub y lo publica en Pages.
+# Configuración (Settings → Secrets and variables → Actions):
+#   vars.SITE_CONFIG      JSON validado por scripts/build_data.py (obligatoria)
+#   vars.WEB3FORMS_KEY    clave pública de Web3Forms (obligatoria si "contact" está visible)
+#   secrets.PORTFOLIO_TOKEN  opcional; si no existe se usa github.token (ver README)
+# Los logs de este repo son públicos: ningún paso imprime datos sensibles.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"        # diario, 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      diagnostico:
+        description: "Ejecutar build_data.py --probe antes del build (su salida queda en el log público)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
+
+      - name: Pruebas
+        run: python -m pytest
+
+      # Solo con ejecución manual y diagnostico = true. Nunca bloquea el despliegue.
+      - name: Diagnóstico del token (--probe)
+        if: github.event_name == 'workflow_dispatch' && inputs.diagnostico
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.PORTFOLIO_TOKEN || github.token }}
+          TOKEN_SOURCE: ${{ secrets.PORTFOLIO_TOKEN != '' && 'PORTFOLIO_TOKEN' || 'github.token' }}
+          SITE_CONFIG: ${{ vars.SITE_CONFIG }}
+        run: |
+          echo "Fuente del token: $TOKEN_SOURCE"
+          python scripts/build_data.py --probe
+
+      - name: Construir _site
+        env:
+          GITHUB_TOKEN: ${{ secrets.PORTFOLIO_TOKEN || github.token }}
+          SITE_CONFIG: ${{ vars.SITE_CONFIG }}
+          WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+        run: python scripts/build_data.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

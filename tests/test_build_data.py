@@ -638,20 +638,40 @@ def test_probe_reports_missing_fields(rec):
     node = pinned(rec, "simulador")
     node["portfolio"] = None
     set_suites(node, [[suite()]])
-    text = "\n".join(bd.probe_report(bd.GitHubClient(bd.FixtureTransport(rec), tolerant=True), "juovvar", None))
+    text = "\n".join(bd.probe_report(bd.GitHubClient(bd.FixtureTransport(rec), tolerant=True), "juovvar", set()))
     assert "pinned[2] simulador: portfolio.json ausente" in text
     assert "workflowRun sí (1)" in text
 
 
-def test_probe_cli_does_not_print_token(monkeypatch, rec, capsys):
+def test_probe_without_known_hidden_list_prints_no_repo_names(rec):
+    text = "\n".join(bd.probe_report(bd.GitHubClient(bd.FixtureTransport(rec), tolerant=True), "juovvar", None))
+    for r in repo_nodes(rec):
+        assert r["name"].lower() not in text.lower()
+    assert text.count("(omitido)") == 3
+
+
+def test_probe_cli_does_not_print_token_or_names_without_config(monkeypatch, rec, capsys):
     patch_urllib_transport(monkeypatch, rec)
     monkeypatch.setenv("GITHUB_TOKEN", FAKE_TOKEN)
     assert bd.main(["--probe"]) == 0
     out = capsys.readouterr()
-    assert "Token: GITHUB_TOKEN" in out.out
+    assert "Token: GITHUB_TOKEN" in out.out and "SITE_CONFIG: ausente" in out.out
     assert FAKE_TOKEN not in out.out + out.err
+    assert "trazabilidad" not in out.out
     for s in _secrets(rec):
         assert s not in out.out
+
+
+def test_probe_cli_with_site_config_omits_only_hidden(monkeypatch, rec, capsys):
+    patch_urllib_transport(monkeypatch, rec)
+    monkeypatch.setenv("GITHUB_TOKEN", FAKE_TOKEN)
+    monkeypatch.setenv("SITE_CONFIG", json.dumps({"hiddenRepos": ["simulador"], "cv": {"mode": "off"},
+                                                  "sections": {"activity": True, "contact": True}}))
+    assert bd.main(["--probe"]) == 0
+    out = capsys.readouterr().out
+    assert "SITE_CONFIG: válido" in out
+    assert "pinned[1] trazabilidad-cafe-cauca" in out and "pinned[2] (omitido)" in out
+    assert "simulador" not in out
 
 
 def test_probe_needs_a_token():
