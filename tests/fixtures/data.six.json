@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-11-29T12:00:00Z",
+  "profile": {
+    "login": "juovvar",
+    "publicRepos": 5
+  },
+  "topLanguages": [
+    {
+      "name": "Python",
+      "percent": 48
+    },
+    {
+      "name": "Java",
+      "percent": 27
+    },
+    {
+      "name": "PHP",
+      "percent": 15
+    },
+    {
+      "name": "JavaScript",
+      "percent": 10
+    }
+  ],
+  "pinned": [
+    {
+      "name": "Bitácora Cafetera",
+      "repo": "trazabilidad-cafe-cauca",
+      "description": {
+        "en": "Traceability system for coffee from small-scale producers in Cauca, Colombia, with admin, producer and cupper roles.",
+        "es": "Sistema de trazabilidad de café de pequeños productores del Cauca, con roles de administrador, productor y catador."
+      },
+      "stack": [
+        "Python",
+        "Flask",
+        "MongoDB Atlas",
+        "JavaScript"
+      ],
+      "demo": "https://bitacora-cafetera.onrender.com/",
+      "url": "https://github.com/juovvar/trazabilidad-cafe-cauca",
+      "pushedAt": "2026-11-29T04:27:03Z",
+      "ci": "passing",
+      "license": null
+    },
+    {
+      "name": "Truth Table Simulator",
+      "repo": "simulador",
+      "description": {
+        "en": "Propositional logic evaluator with its own HTTP server, no frameworks.",
+        "es": "Evaluador de lógica proposicional con servidor HTTP propio, sin frameworks."
+      },
+      "stack": [
+        "Java 21",
+        "Docker"
+      ],
+      "demo": "https://simulador-445j.onrender.com/",
+      "url": "https://github.com/juovvar/simulador",
+      "pushedAt": "2026-11-22T02:46:20Z",
+      "ci": "failing",
+      "license": "MIT"
+    },
+    {
+      "name": "Biblioteca Digital",
+      "repo": "biblioteca-digital",
+      "description": {
+        "en": "Online reading platform with user accounts and book reviews.",
+        "es": "Plataforma de lectura en línea con cuentas de usuario y reseñas de libros."
+      },
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "demo": null,
+      "url": "https://github.com/juovvar/biblioteca-digital",
+      "pushedAt": "2026-11-28T19:25:54Z",
+      "ci": "passing",
+      "license": "MIT"
+    },
+    {
+      "name": "Bitácora Cafetera · sample 4",
+      "repo": "trazabilidad-cafe-cauca-sample-4",
+      "description": {
+        "en": "Traceability system for specialty coffee from small-scale producers in Cauca, Colombia. It follows each lot from harvest and wet processing through drying, storage and cupping, with separate roles for administrators, producers and cuppers, dashboards per role, an audit history for every change and exportable reports.",
+        "es": "Sistema de trazabilidad de café especial de pequeños productores del Cauca, Colombia. Sigue cada lote desde la cosecha y el beneficio húmedo hasta el secado, el almacenamiento y la catación, con roles separados, paneles por rol, historial de auditoría e informes exportables."
+      },
+      "stack": [
+        "Python",
+        "Flask",
+        "MongoDB Atlas",
+        "JavaScript"
+      ],
+      "demo": "https://bitacora-cafetera.onrender.com/",
+      "url": "https://github.com/juovvar/trazabilidad-cafe-cauca-sample-4",
+      "pushedAt": "2026-11-29T04:27:03Z",
+      "ci": "passing",
+      "license": "MIT"
+    },
+    {
+      "name": "<script>alert('xss')</script> & \"quotes\"",
+      "repo": "simulador-sample-5",
+      "description": {
+        "en": "Propositional logic evaluator with its own HTTP server, no frameworks.",
+        "es": "Evaluador de lógica proposicional con servidor HTTP propio, sin frameworks."
+      },
+      "stack": [
+        "Java 21",
+        "Docker"
+      ],
+      "demo": "https://simulador-445j.onrender.com/",
+      "url": "https://github.com/juovvar/simulador-sample-5",
+      "pushedAt": "2026-11-22T02:46:20Z",
+      "ci": "none",
+      "license": "MIT"
+    },
+    {
+      "name": "Biblioteca Digital · sample 6",
+      "repo": "biblioteca-digital-sample-6",
+      "description": {
+        "en": "Online reading platform with user accounts and book reviews.",
+        "es": "Plataforma de lectura en línea con cuentas de usuario y reseñas de libros."
+      },
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "demo": null,
+      "url": "https://github.com/juovvar/biblioteca-digital-sample-6",
+      "pushedAt": "2026-11-28T19:25:54Z",
+      "ci": "none",
+      "license": "MIT"
+    }
+  ],
+  "recentCommits": [
+    {
+      "date": "2026-11-29T04:26:00Z",
+      "repo": "trazabilidad-cafe-cauca",
+      "message": "fix: escape </script><img src=x onerror=alert(1)>"
+    },
+    {
+      "date": "2026-11-28T22:10:00Z",
+      "repo": "trazabilidad-cafe-cauca",
+      "message": "fix(usuarios): solo el administrador principal crea cuentas de administrador"
+    },
+    {
+      "date": "2026-11-28T19:25:00Z",
+      "repo": "biblioteca-digital",
+      "message": "docs: README y licencia MIT"
+    },
+    {
+      "date": "2026-11-27T15:02:00Z",
+      "repo": "trazabilidad-cafe-cauca",
+      "message": "feat(guia): guía de uso por rol con modal de bienvenida"
+    },
+    {
+      "date": "2026-11-22T02:46:00Z",
+      "repo": "simulador",
+      "message": "fix(security): apply security patches and docker hardening"
+    }
+  ]
+}

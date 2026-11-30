@@ -1,0 +1,4 @@
+# Solo desarrollo local (el workflow NO lo instala).
+# Capturas y comprobación de la retícula: scripts/dev/screenshots.py
+# Tras instalar: python -m playwright install chromium
+playwright==1.48.0

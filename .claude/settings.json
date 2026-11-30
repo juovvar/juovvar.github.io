@@ -14,10 +14,11 @@
       "Bash(python -m pip install *)"
     ],
     "allow": [
-      "Bash(python -m pytest)",
-      "Bash(python -m pytest *)",
-      "Bash(python scripts/build_data.py *)",
-      "Bash(python -m http.server *)"
+      "Bash(.venv/Scripts/python -m pytest)",
+      "Bash(.venv/Scripts/python -m pytest *)",
+      "Bash(.venv/Scripts/python scripts/build_data.py *)",
+      "Bash(.venv/Scripts/python scripts/dev/screenshots.py *)",
+      "Bash(.venv/Scripts/python -m http.server *)"
     ]
   }
 }

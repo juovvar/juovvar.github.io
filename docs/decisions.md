@@ -42,3 +42,22 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
 - Pensado para los ~7 s de revisión: nombre, rol, proyectos con año, formación y palabras clave.
 - `cv.mode`: `off` (sin botón ni PDF publicados) | `manual` (PDF subidos a mano, fase 1) |
   `auto` (generado con Playwright y propuesto por pull request, fase 2).
+
+## Implementación (fase 2)
+- **Nombres prohibidos por palabra:** la lista de CLAUDE.md se aplica a segmentos separados por
+  `-` o `_`, como hacen los filtros cosméticos. `section__head`, `contact__lead` e `is-fading` valen.
+- **Secciones ocultables:** solo `activity` y `contact`. `projects` siempre se muestra (estado vacío
+  si no hay fijados). Las visibles se renumeran sin huecos y la barra superior usa esa numeración.
+- **Ensamblado atómico en `build_data.py`:** arma `_site/` desde `site/` en una carpeta temporal y
+  solo al final reemplaza la anterior. Sustituye al paso "copiar site/ a _site/" del workflow.
+- **HTML sin JS generado por el build:** fecha de revisión, pie, enlace del CV (se quita con
+  `cv.mode: off`) y secciones ocultas se resuelven en el HTML estático.
+- **Clave de Web3Forms en un campo oculto `access_key`** (no en el JSON de datos): así el formulario
+  también se envía sin JS (POST nativo, permitido por `form-action`). Las claves de Web3Forms son
+  públicas por diseño. Se añade un campo `subject` traducido.
+- **Fuentes:** IBM Plex Sans 1.1.0 y Plex Mono 1.1.0 (woff2 "complete" de los paquetes npm
+  `@ibm/plex-*`), con OFL.txt. Frente al mockup (Google Fonts) solo cambia el hinting de Plex Sans
+  (unos 0,4 % de píxeles en los contornos); la maquetación coincide al píxel.
+- **Traducciones en JSON** (`site/i18n/`), con marcadores `{n}`/`{date}` y plurales `_one`/`_other`.
+- **Desarrollo:** Python 3.12 en `.venv` (igual que CI). Playwright en `requirements-dev.txt`, que el
+  workflow no instala; las capturas van a `.screenshots/` (ignorada por git).

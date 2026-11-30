@@ -42,6 +42,8 @@ actualiza sola a partir de la actividad pública en GitHub, más un CV en PDF.
 - CSP endurecida sin `'unsafe-inline'`: CSS y JS en archivos propios, sin atributos `style=""`.
 - Clases e IDs nunca contienen: ad, ads, advert, banner, sponsor, promo, social, share,
   popup, modal, cookie, newsletter, subscribe, linkedin, twitter, facebook, track.
+  Se comprueba **por palabra**: el nombre se parte en segmentos separados por `-` o `_` y
+  ningún segmento puede ser una de esas palabras (`ad-slot` no; `section__head` sí).
 - Todo texto que venga de la API se escapa antes de insertarse en el HTML.
 
 ## Calidad

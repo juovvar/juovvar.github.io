@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan José Oviedo Varona · Software developer</title>
+<meta name="description" content="Software developer · Secure, tested, deployed backends. Projects, activity and contact.">
+<meta name="color-scheme" content="dark">
+<!-- Sin terceros: ni analítica, ni embeds, ni CDNs. La única petición externa
+     es el envío del formulario a api.web3forms.com. frame-ancestors no
+     funciona por <meta>. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="frame">
+
+  <!-- ===================== BARRA SUPERIOR FIJA ===================== -->
+  <!-- Sin JS se ve igual, estática, con "00 · Datasheet". -->
+  <header class="topbar">
+    <div class="topbar__row">
+      <p class="topbar__label label">
+        <span class="topbar__current" id="topbar-current" aria-hidden="true"><span class="num" id="topbar-num">00</span><span class="topbar__name"> · <span id="topbar-name">Datasheet</span></span></span>
+        <span> · <span data-i18n="rev">Rev.</span> <time id="rev-date" datetime="%%REV_ISO%%">%%REV_DATE%%</time></span>
+      </p>
+      <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:langGroup">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <div class="topbar__ruler" aria-hidden="true">
+      <div class="ruler" id="ruler"><span class="ruler__mark" id="ruler-mark"></span></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 00 · PRESENTACIÓN ===================== -->
+    <section class="intro" id="intro" aria-labelledby="person-name">
+      <div class="intro__body">
+        <div>
+          <h1 class="name" id="person-name">Juan José Oviedo Varona</h1>
+          <p class="role" data-i18n="role">Software developer · Secure, tested, deployed backends</p>
+        </div>
+
+        <dl class="spec cells">
+          <div class="spec__loc"><dt class="label" data-i18n="location">Location</dt><dd data-i18n="locationVal">Popayán, Cauca, Colombia</dd></div>
+          <div class="spec__edu"><dt class="label" data-i18n="education">Education</dt><dd data-i18n="educationVal">Systems Engineering student</dd></div>
+          <div class="spec__stack"><dt class="label" data-i18n="stack">Stack</dt><dd>Java, Python</dd></div>
+        </dl>
+
+        <ul class="links cells" id="intro-links" aria-label="Links" data-i18n-attr="aria-label:linksLabel">
+          <li><span class="label">GitHub</span><a href="https://github.com/juovvar" rel="noopener">github.com/juovvar <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/juanjoseoviedovarona" rel="noopener">/in/juanjoseoviedovarona <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+          <li><span class="label">Email</span><a href="mailto:juovvar@gmail.com">juovvar@gmail.com</a></li>
+          <!-- build:cv -->
+          <li><span class="label">CV · EN</span><a href="assets/cv/Juan-Jose-Oviedo-CV-EN.pdf" download="Juan-Jose-Oviedo-CV-EN.pdf">Download PDF <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a></li>
+          <!-- /build:cv -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 01 · PROYECTOS ===================== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">01</span>
+        <h2 class="section__title" id="projects-title" data-i18n="s01">Projects</h2>
+        <p class="section__meta label" id="projects-meta"></p>
+      </div>
+      <div id="projects-root">
+        <div class="empty"><p><a class="ext" href="https://github.com/juovvar?tab=repositories" rel="noopener">See all repositories on GitHub <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p></div>
+      </div>
+    </section>
+
+    <!-- build:section:activity -->
+    <!-- ===================== 02 · ACTIVIDAD ===================== -->
+    <section class="section" id="activity" aria-labelledby="activity-title">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">02</span>
+        <h2 class="section__title" id="activity-title" data-i18n="s02">Activity</h2>
+        <p class="section__meta label" data-i18n="activityMeta">Public changelog</p>
+      </div>
+      <div id="activity-root">
+        <div class="empty"><p class="mono">The latest commits are always on <a href="https://github.com/juovvar" rel="noopener">github.com/juovvar</a></p></div>
+      </div>
+    </section>
+    <!-- /build:section:activity -->
+
+    <!-- build:section:contact -->
+    <!-- ===================== 03 · CONTACTO ===================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section__head">
+        <span class="section__num" aria-hidden="true">03</span>
+        <h2 class="section__title" id="contact-title" data-i18n="s03">Contact</h2>
+        <p class="section__meta label" data-i18n="contactMeta">Form · Email · LinkedIn</p>
+      </div>
+
+      <div class="contact grid12">
+        <div class="contact__info">
+          <p class="contact__lead" data-i18n="contactLead">Open to internships, junior roles and freelance work</p>
+          <dl class="contact__alt cells" aria-label="Direct contact" data-i18n-attr="aria-label:contactAlt">
+            <div><dt class="label" data-i18n="email">Email</dt><dd><a id="alt-email" href="mailto:juovvar@gmail.com">juovvar@gmail.com</a></dd></div>
+            <div><dt class="label">LinkedIn</dt><dd><a id="alt-profile" href="https://www.linkedin.com/in/juanjoseoviedovarona" rel="noopener">linkedin.com/in/juanjoseoviedovarona <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
+          </dl>
+        </div>
+
+        <!-- Con JS: fetch POST a Web3Forms con validación propia (form.js).
+             Sin JS: envío nativo al mismo endpoint. Anti-spam: honeypot
+             "botcheck" + filtro del servidor de Web3Forms (sin captcha). -->
+        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="form-caption">
+          <input type="hidden" name="access_key" value="%%WEB3FORMS_KEY%%">
+          <input type="hidden" name="subject" value="New message from the portfolio">
+          <div class="form__caption">
+            <span class="label" id="form-caption" data-i18n="formCaption">Message</span>
+            <span class="label" data-i18n="formAllRequired">All fields required</span>
+          </div>
+
+          <div class="field" data-field="name">
+            <label class="field__label" for="f-name"><span class="label" data-i18n="fName">Name</span></label>
+            <div class="field__control">
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="err-name" maxlength="120">
+              <p class="field__error" id="err-name" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="email">
+            <label class="field__label" for="f-email"><span class="label" data-i18n="fEmail">Email</span></label>
+            <div class="field__control">
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="err-email" maxlength="200">
+              <p class="field__error" id="err-email" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field" data-field="message">
+            <label class="field__label" for="f-message"><span class="label" data-i18n="fMessage">Message</span></label>
+            <div class="field__control">
+              <textarea id="f-message" name="message" rows="6" required aria-required="true" aria-describedby="err-message" minlength="10" maxlength="4000"></textarea>
+              <p class="field__error" id="err-message" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Honeypot anti-spam (Web3Forms: botcheck). Si llega con valor, se descarta en silencio. -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-botcheck">Leave this field empty</label>
+            <input id="f-botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__foot">
+            <button class="btn" type="submit" id="f-submit">
+              <span class="spin" aria-hidden="true"></span>
+              <span id="f-submit-text" data-i18n="send">Send message</span>
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="form__status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+    <!-- /build:section:contact -->
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="footer">
+    <p class="footer__meta" id="footer-meta">Automatically updated on %%FOOTER_DATE%% · <a href="https://github.com/juovvar/juovvar.github.io" rel="noopener">Source on GitHub</a></p>
+  </footer>
+</div>
+
+<!-- Datos generados en el build (scripts/build_data.py). No es JavaScript ejecutable. -->
+<script type="application/json" id="portfolio-data">%%PORTFOLIO_DATA%%</script>
+</body>
+</html>
