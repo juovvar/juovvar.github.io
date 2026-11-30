@@ -267,7 +267,7 @@ section[id] { scroll-margin-top: var(--topbar-h); }
 .ci--passing { color: var(--color-ci-passing); }
 .ci--failing { color: var(--color-ci-failing); }
 
-.stack { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--color-text); }
+.stack { font-family: var(--font-mono); font-size: var(--fs-mono); color: var(--color-text); overflow-wrap: anywhere; }  /* nombres largos de la API no desbordan en móvil */
 .stack li { display: inline; }
 .stack li + li::before { content: " / "; color: var(--color-text-subtle); }
 
