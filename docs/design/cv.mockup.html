@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan José Oviedo Varona — CV</title>
+<meta name="color-scheme" content="light">
+<!-- ---------------------------------------------------------------------
+     CSP (mockup). Sin terceros salvo Google Fonts, TEMPORAL.
+     Producción: IBM Plex autoalojada (ver "0. FUENTES"), CSS/JS en
+     archivos propios y: default-src 'self'; script-src 'self';
+     style-src 'self'; font-src 'self'; img-src 'self' data:;
+     base-uri 'self'; object-src 'none'; frame-src 'none'
+     --------------------------------------------------------------------- -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<!-- Mockup: Google Fonts (TEMPORAL). Producción: quitar estas 3 líneas. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- Tamaño de página por defecto (sin JS). El JS lo reescribe según CONFIG.paper. -->
+<style id="page-rule">@page { size: Letter; margin: 0; }</style>
+
+<style>
+/* =====================================================================
+   0. FUENTES — PRODUCCIÓN (autoalojadas; descomentar y quitar Google Fonts)
+   ---------------------------------------------------------------------
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("/assets/fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("/assets/fonts/IBMPlexSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("/assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/assets/fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("/assets/fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+   ===================================================================== */
+
+/* =====================================================================
+   1. TOKENS
+   ===================================================================== */
+:root {
+  /* Página (el JS las ajusta según CONFIG.paper: Letter | A4) */
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --page-margin-x: 0.5in;
+  --page-margin-y: 0.5in;
+
+  /* Color: papel y tinta */
+  --color-paper: #FFFFFF;
+  --color-ink: #1E1D1B;            /* grafito */
+  --color-ink-muted: #4B4843;      /* 9.2:1 sobre blanco */
+  --color-rule: #D5D0C7;           /* líneas finas */
+  --color-accent: #D9824B;         /* óxido: solo la línea bajo el encabezado */
+  --color-accent-text: #A35422;    /* óxido oscuro: títulos de sección, 5.3:1 (AA) */
+
+  /* Color: pantalla (fuera de la hoja) */
+  --color-backdrop: #DAD6CE;
+  --color-bar-bg: #1E1D1B;
+  --color-bar-text: #E8E2D6;
+  --color-bar-line: #3A3733;
+  --color-placeholder-bg: #FBEBDD; /* resalta [MARCADORES] solo en pantalla */
+
+  /* Tipografía */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-name: 22pt;
+  --fs-role: 11pt;
+  --fs-h2: 10.5pt;
+  --fs-h3: 10.5pt;
+  --fs-body: 10pt;
+  --fs-data: 9pt;                  /* Mono: SOLO fechas (mínimo 9 pt) */
+  --fs-contact: 9.5pt;             /* contacto, en Sans */
+  --fs-meta: 9.5pt;                /* tecnologías y enlaces de proyecto, en Sans */
+  --lh-body: 1.33;
+  --tracking-h2: 0.01em;
+
+  /* Espaciado (pt para que pantalla e impresión coincidan) */
+  --sp-1: 2pt;
+  --sp-2: 4pt;
+  --sp-3: 6pt;
+  --sp-4: 8pt;
+  --sp-5: 14pt;
+  --rule: 0.75pt solid var(--color-rule);
+  --rule-accent: 1pt solid var(--color-accent);
+}
+
+/* =====================================================================
+   2. BASE Y DOCUMENTO (compartido por pantalla e impresión)
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; }
+a { color: inherit; text-decoration: none; }   /* sin subrayados; siguen siendo clicables en el PDF */
+
+/* Hoja: el padding hace de margen de página (@page margin: 0) →
+   lo que se ve en pantalla es exactamente lo que se imprime. */
+.sheet {
+  width: var(--page-w);
+  min-height: var(--page-h);
+  padding: var(--page-margin-y) var(--page-margin-x);
+  background: var(--color-paper);
+}
+
+/* Encabezado */
+.cv-head { padding-bottom: var(--sp-4); border-bottom: var(--rule-accent); }
+.cv-name { font-size: var(--fs-name); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.cv-role { font-size: var(--fs-role); color: var(--color-ink-muted); margin-top: var(--sp-2); }
+.cv-contact { font-size: var(--fs-contact); color: var(--color-ink); }
+.cv-role + .cv-contact { margin-top: var(--sp-4); }
+.cv-contact + .cv-contact { margin-top: var(--sp-1); }
+.sep { color: var(--color-ink-muted); }
+
+/* Secciones numeradas */
+.cv-section { margin-top: var(--sp-5); }
+.cv-section > h2 {
+  font-size: var(--fs-h2); font-weight: 600; color: var(--color-accent-text);
+  letter-spacing: var(--tracking-h2);   /* sin text-transform: el PDF conserva el título exacto */
+  padding-bottom: var(--sp-2); margin-bottom: var(--sp-3);
+  border-bottom: var(--rule);
+  break-after: avoid;
+}
+
+.cv-summary { color: var(--color-ink); }
+
+/* Proyectos */
+.cv-project { break-inside: avoid; }
+.cv-project + .cv-project { margin-top: var(--sp-5); }
+/* Como un puesto de trabajo: nombre a la izquierda, año a la derecha (flex conserva el orden del texto) */
+.cv-project__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+.cv-project__name { font-size: var(--fs-h3); font-weight: 600; }
+.cv-project__meta { font-size: var(--fs-meta); color: var(--color-ink-muted); margin-top: var(--sp-1); }
+.cv-project__meta a { color: var(--color-ink); font-weight: 500; }
+.cv-bullets { margin-top: var(--sp-2); padding-left: 12pt; }
+.cv-bullets li { padding-left: 2pt; }
+.cv-bullets li + li { margin-top: var(--sp-1); }
+.cv-bullets li::marker { color: var(--color-ink-muted); }
+
+/* Habilidades y listas de una línea */
+.cv-lines p + p { margin-top: var(--sp-1); }
+.cv-lines .key { font-weight: 600; }
+
+
+/* Formación y cursos: dato a la derecha sin floats (flex mantiene el orden del texto) */
+.cv-entry { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); break-inside: avoid; }
+.cv-entry + .cv-entry { margin-top: var(--sp-2); }
+.cv-entry__title { font-weight: 600; }
+.cv-entry__meta { color: var(--color-ink-muted); }
+/* Fechas: único uso de IBM Plex Mono */
+.cv-entry__date, .cv-date { font-family: var(--font-mono); font-size: var(--fs-data); color: var(--color-ink-muted); white-space: nowrap; }
+
+/* =====================================================================
+   3. PANTALLA: hoja centrada + barra de herramientas
+   ===================================================================== */
+@media screen {
+  body { background: var(--color-backdrop); }
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+    padding: 10px 20px;
+    background: var(--color-bar-bg); color: var(--color-bar-text);
+    border-bottom: 1px solid var(--color-bar-line);
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  }
+  .toolbar__group { display: flex; align-items: center; gap: 12px; }
+  .toolbar__title { text-transform: uppercase; color: #B5AEA2; }
+  .toolbar button {
+    font: inherit; letter-spacing: inherit; color: var(--color-bar-text);
+    background: transparent; border: 1px solid var(--color-bar-line);
+    min-height: 34px; padding: 0 12px; cursor: pointer;
+  }
+  .toolbar button:hover { background: #2A2826; }
+  .toolbar button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .toolbar .lang { display: flex; }
+  .toolbar .lang button + button { border-left: 0; }
+  .toolbar .lang button[aria-pressed="true"] { background: #2A2826; border-color: #5A554E; }
+  .toolbar .print { border-color: var(--color-accent); color: #EA9D6C; }
+  .fit { color: #B5AEA2; }
+  .fit[data-ok="true"] { color: #97B58D; }
+  .fit[data-ok="false"] { color: #E2756E; }
+
+  .desk { padding: 28px 16px 48px; overflow-x: auto; }
+  .sheet { margin: 0 auto; box-shadow: 0 1px 2px rgba(30, 29, 27, .12), 0 8px 24px rgba(30, 29, 27, .10); }
+  /* Línea de corte: marca dónde terminaría la página 1 */
+  .sheet { position: relative; }
+  .sheet::after {
+    content: ""; position: absolute; left: 0; right: 0; top: var(--page-h);
+    border-top: 1px dashed #E2756E; pointer-events: none;
+  }
+  .sheet[data-fits="true"]::after { display: none; }
+  .ph { background: var(--color-placeholder-bg); }  /* [MARCADORES] visibles al revisar */
+}
+
+/* =====================================================================
+   4. IMPRESIÓN / PDF
+   ===================================================================== */
+@media print {
+  html, body { background: var(--color-paper); }
+  .toolbar { display: none !important; }
+  .desk { padding: 0; }
+  .sheet { width: auto; min-height: 0; margin: 0; box-shadow: none; }
+  .ph { background: none; }
+  .cv-project, .cv-entry { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+
+<body>
+<!-- Barra de herramientas: solo pantalla -->
+<div class="toolbar" role="toolbar" aria-label="CV tools">
+  <div class="toolbar__group">
+    <span class="toolbar__title" id="tb-title">Curriculum vitae</span>
+    <span class="fit" id="fit" aria-live="polite"></span>
+  </div>
+  <div class="toolbar__group">
+    <div class="lang" role="group" aria-label="Language" id="lang-group">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button type="button" class="print" id="print-btn">Print view</button>
+  </div>
+</div>
+
+<div class="desk">
+  <!-- Documento: una columna, orden lógico de lectura, todo texto real -->
+  <main class="sheet" id="sheet">
+    <header class="cv-head" id="cv-head"></header>
+    <div id="cv-body"></div>
+  </main>
+</div>
+
+<script>
+/* =====================================================================
+   5. CONFIGURACIÓN
+   ===================================================================== */
+const CONFIG = {
+  paper: "Letter",                    // "Letter" | "A4"
+  langs: ["en", "es"],
+  defaultLang: "en",
+  storageKey: "jjov-cv-lang"
+};
+const PAPER = {
+  Letter: { size: "Letter", w: "8.5in", h: "11in" },
+  A4:     { size: "A4",     w: "210mm", h: "297mm" }
+};
+
+/* =====================================================================
+   6. TRADUCCIONES { en, es }
+   ===================================================================== */
+const I18N = {
+  en: {
+    docTitle: "Juan José Oviedo Varona — CV",
+    toolbarTitle: "Curriculum vitae", print: "Print view", langGroup: "Language",
+    fitOk: "Fits on 1 page", fitOver: mm => `Overflows page 1 by ${mm} mm`,
+    summary: "Summary", projects: "Projects", skills: "Skills",
+    education: "Education", courses: "Courses", languages: "Languages",
+    repo: "Repo", demo: "Demo",
+    skillLanguages: "Programming languages", skillDatabases: "Databases", skillTools: "Tools"
+  },
+  es: {
+    docTitle: "Juan José Oviedo Varona — Hoja de vida",
+    toolbarTitle: "Hoja de vida", print: "Vista de impresión", langGroup: "Idioma",
+    fitOk: "Cabe en 1 página", fitOver: mm => `Se pasa de la página 1 por ${mm} mm`,
+    summary: "Perfil", projects: "Proyectos", skills: "Habilidades",
+    education: "Formación", courses: "Cursos", languages: "Idiomas",
+    repo: "Repo", demo: "Demo",
+    skillLanguages: "Lenguajes", skillDatabases: "Bases de datos", skillTools: "Herramientas"
+  }
+};
+
+/* =====================================================================
+   7. DATOS DE EJEMPLO (simulan cv.json + repos fijados)
+   ===================================================================== */
+const CV = {
+  name: "Juan José Oviedo Varona",
+  role: { en: "Software developer · Secure, tested, deployed backends",
+          es: "Desarrollador de software · Backend seguro, probado y desplegado" },
+  contact: { location: "Popayán, Cauca, Colombia", email: "juovvar@gmail.com",
+    github: "https://github.com/juovvar",
+    linkedin: "https://www.linkedin.com/in/juanjoseoviedovarona",
+    web: "https://juovvar.github.io" },
+  summary: {
+    en: "Systems Engineering student focused on backend development with Python and Java. I build deployed web systems with role-based access, security controls and automated tests.",
+    es: "Estudiante de Ingeniería de Sistemas enfocado en backend con Python y Java. Construyo sistemas web desplegados con control de acceso por roles, controles de seguridad y pruebas automatizadas."
+  },
+  projects: [
+    { name: "Bitácora Cafetera", year: "2026",
+      stack: ["Python", "Flask", "MongoDB Atlas", "JavaScript", "pytest"],
+      repo: "https://github.com/juovvar/trazabilidad-cafe-cauca",
+      demo: "https://bitacora-cafetera.onrender.com/",
+      bullets: {
+        en: ["Coffee lot traceability for small-scale producers in Cauca, with admin, producer and cupper roles.",
+             "Per-query ownership checks, MongoDB schema validation, rate limiting and an automated pytest suite; deployed with a public demo."],
+        es: ["Trazabilidad de lotes de café de pequeños productores del Cauca, con roles de administrador, productor y catador.",
+             "Control de propiedad en cada consulta, validación de esquemas en MongoDB, límite de peticiones y pruebas automatizadas con pytest; desplegado con demo público."]
+      } },
+    { name: "Truth Table Simulator", year: "2026",
+      stack: ["Java 21", "Docker"],
+      repo: "https://github.com/juovvar/simulador",
+      demo: "https://simulador-445j.onrender.com/",
+      bullets: {
+        en: ["Propositional logic evaluator with its own HTTP server built on the JDK, without frameworks.",
+             "Shunting-yard parser with position-precise error messages; rate limiting and security headers as decorators."],
+        es: ["Evaluador de lógica proposicional con servidor HTTP propio sobre el JDK, sin frameworks.",
+             "Parser shunting-yard con mensajes de error que indican la posición exacta; límite de peticiones y cabeceras de seguridad como decoradores."]
+      } },
+    { name: "Biblioteca Digital", year: "2026",
+      stack: ["PHP", "MySQL", "JavaScript"],
+      repo: "https://github.com/juovvar/biblioteca-digital",
+      demo: null,
+      bullets: {
+        en: ["Online reading platform with user accounts, book catalog and reviews.",
+             "Prepared statements throughout, CSRF protection and database-level uniqueness constraints."],
+        es: ["Plataforma de lectura en línea con cuentas de usuario, catálogo de libros y reseñas.",
+             "Sentencias preparadas en todas las consultas, protección CSRF y restricciones de unicidad en la base de datos."]
+      } }
+  ],
+  skills: {
+    languages: ["Java", "Python", "JavaScript", "PHP", "SQL"],
+    databases: ["MySQL", "MongoDB", "PL/SQL"],
+    tools: ["Git", "Docker", "Flask", "pytest", "Render", "Claude Code"]
+  },
+  education: [
+    { degree: { en: "Systems Engineering (in progress)", es: "Ingeniería de Sistemas (en curso)" },
+      school: "[UNIVERSIDAD]", place: "Popayán, Colombia",
+      dates: "[AÑO DE INICIO] – [AÑO ESPERADO DE GRADO]" }
+  ],
+  courses: [
+    { name: "[NOMBRE DEL CURSO]", provider: "Udemy", year: "[AÑO]" }
+  ],
+  spokenLanguages: [
+    { name: { en: "Spanish", es: "Español" }, level: { en: "Native", es: "Nativo" } },
+    { name: { en: "English", es: "Inglés" }, level: { en: "[NIVEL]", es: "[NIVEL]" } }
+  ]
+};
+
+/* =====================================================================
+   8. ESTADO, IDIOMA Y UTILIDADES
+   ===================================================================== */
+const state = { lang: CONFIG.defaultLang };
+const t = (key, ...a) => { const v = I18N[state.lang][key] ?? I18N.en[key] ?? key; return typeof v === "function" ? v(...a) : v; };
+const loc = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[state.lang] ?? v.en ?? "") : (v ?? "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Texto escapado + [MARCADORES] envueltos para resaltarlos solo en pantalla */
+const txt = s => esc(s).replace(/\[[^\]]+\]/g, m => `<span class="ph">${m}</span>`);
+/* URL visible y clicable sin protocolo, www ni barra final */
+const shortUrl = u => String(u).replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+const link = u => `<a href="${esc(u)}">${esc(shortUrl(u))}</a>`;
+const SEP = `<span class="sep"> · </span>`;
+
+function resolveInitialLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (CONFIG.langs.includes(q)) return q;
+  try { const s = localStorage.getItem(CONFIG.storageKey); if (CONFIG.langs.includes(s)) return s; } catch (e) {}
+  return CONFIG.defaultLang;
+}
+
+function applyPaper() {
+  const p = PAPER[CONFIG.paper] || PAPER.Letter;
+  document.documentElement.style.setProperty("--page-w", p.w);
+  document.documentElement.style.setProperty("--page-h", p.h);
+  document.getElementById("page-rule").textContent = `@page { size: ${p.size}; margin: 0; }`;
+}
+
+/* =====================================================================
+   9. RENDERIZADO
+   ===================================================================== */
+let sectionNo = 0;
+const section = (key, inner) => {
+  sectionNo++;
+  /* Título exacto (Summary, Projects… / Perfil, Proyectos…) para los ATS */
+  return `<section class="cv-section" aria-labelledby="h-${key}">
+    <h2 id="h-${key}">${t(key)}</h2>
+    ${inner}
+  </section>`;
+};
+
+function renderHead() {
+  const c = CV.contact;
+  const line1 = [esc(c.location), `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`, link(c.web)];
+  const line2 = [link(c.github), link(c.linkedin)];   // perfil de GitHub como texto visible (ATS)
+  document.getElementById("cv-head").innerHTML = `
+    <h1 class="cv-name">${esc(CV.name)}</h1>
+    <p class="cv-role">${txt(loc(CV.role))}</p>
+    <p class="cv-contact">${line1.join(SEP)}</p>
+    <p class="cv-contact">${line2.join(SEP)}</p>`;
+}
+
+function renderProject(p) {
+  /* Texto visible corto ("Repo" / "Demo"); la URL completa va en el href */
+  const links = [`<a href="${esc(p.repo)}">${t("repo")}</a>`];
+  if (p.demo) links.push(`<a href="${esc(p.demo)}">${t("demo")}</a>`);
+  return `
+    <article class="cv-project">
+      <div class="cv-project__head">
+        <h3 class="cv-project__name">${txt(p.name)}</h3>
+        ${p.year ? `<p class="cv-date">${txt(p.year)}</p>` : ""}
+      </div>
+      <p class="cv-project__meta">${p.stack.map(esc).join(", ")}${SEP}${links.join(SEP)}</p>
+      <ul class="cv-bullets">${(loc(p.bullets) || []).slice(0, 2).map(b => `<li>${txt(b)}</li>`).join("")}</ul>
+    </article>`;
+}
+
+function renderBody() {
+  sectionNo = 0;
+  const s = CV.skills;
+  const html = [
+    section("summary", `<p class="cv-summary">${txt(loc(CV.summary))}</p>`),
+
+    section("projects", CV.projects.slice(0, 4).map(renderProject).join("")),
+
+    section("skills", `<div class="cv-lines">
+      <p><span class="key">${t("skillLanguages")}:</span> ${s.languages.map(esc).join(", ")}</p>
+      <p><span class="key">${t("skillDatabases")}:</span> ${s.databases.map(esc).join(", ")}</p>
+      <p><span class="key">${t("skillTools")}:</span> ${s.tools.map(esc).join(", ")}</p>
+    </div>`),
+
+    section("education", CV.education.map(e => `
+      <div class="cv-entry">
+        <p><span class="cv-entry__title">${txt(loc(e.degree))}</span><span class="cv-entry__meta"> — ${txt(e.school)}, ${txt(e.place)}</span></p>
+        <p class="cv-entry__date">${txt(e.dates)}</p>
+      </div>`).join("")),
+
+    section("courses", CV.courses.map(c => `
+      <div class="cv-entry">
+        <p><span class="cv-entry__title">${txt(c.name)}</span><span class="cv-entry__meta"> — ${txt(c.provider)}</span></p>
+        <p class="cv-entry__date">${txt(c.year)}</p>
+      </div>`).join("")),
+
+    section("languages", `<div class="cv-lines"><p>${CV.spokenLanguages
+      .map(l => `<span class="key">${txt(loc(l.name))}:</span> ${txt(loc(l.level))}`).join(SEP)}</p></div>`)
+  ];
+  document.getElementById("cv-body").innerHTML = html.join("");
+}
+
+/* Comprobación de una página (solo pantalla; ayuda de revisión) */
+function checkFit() {
+  const sheet = document.getElementById("sheet");
+  const probe = document.createElement("div");
+  probe.style.height = "var(--page-h)";
+  probe.style.position = "absolute"; probe.style.visibility = "hidden";
+  document.body.appendChild(probe);
+  const pageH = probe.getBoundingClientRect().height;
+  probe.remove();
+  /* Alto real ocupado: fin del contenido + margen inferior (el min-height de la hoja no cuenta) */
+  const cs = getComputedStyle(sheet);
+  const used = document.getElementById("cv-body").getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + parseFloat(cs.paddingBottom);
+  const over = used - pageH;
+  const fits = over <= 0.5;
+  sheet.dataset.fits = String(fits);
+  const fit = document.getElementById("fit");
+  fit.dataset.ok = String(fits);
+  fit.textContent = fits ? `✓ ${t("fitOk")}` : `✕ ${t("fitOver", (over * 25.4 / 96).toFixed(1))}`;
+  return fits;
+}
+
+function render() {
+  document.documentElement.lang = state.lang;
+  document.title = t("docTitle");
+  document.getElementById("tb-title").textContent = t("toolbarTitle");
+  document.getElementById("print-btn").textContent = t("print");
+  document.getElementById("lang-group").setAttribute("aria-label", t("langGroup"));
+  document.querySelectorAll("#lang-group button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  renderHead();
+  renderBody();
+  checkFit();
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  try { localStorage.setItem(CONFIG.storageKey, lang); } catch (e) {}
+  try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
+  render();
+}
+
+/* =====================================================================
+   10. ARRANQUE
+   Para el GitHub Action (Playwright): abrir cv.html?lang=en|es, esperar
+   window.CV_READY === true y exportar con page.pdf({ preferCSSPageSize: true,
+   printBackground: true }).
+   ===================================================================== */
+applyPaper();
+document.querySelectorAll("#lang-group button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.getElementById("print-btn").addEventListener("click", () => window.print());
+setLang(resolveInitialLang());
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { checkFit(); window.CV_READY = true; });
+</script>
+</body>
+</html>
