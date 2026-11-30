@@ -1,5 +1,7 @@
 # juovvar.github.io
 
+[![Deploy](https://github.com/juovvar/juovvar.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/juovvar/juovvar.github.io/actions/workflows/deploy.yml)
+
 Portafolio de Juan José Oviedo Varona: https://juovvar.github.io
 
 Landing estática que se actualiza sola a partir de mi actividad pública en GitHub. Muestra los
@@ -62,8 +64,14 @@ Las claves son exactas: una clave desconocida o un tipo incorrecto hacen fallar 
 
 ### 3. Token (opcional): `PORTFOLIO_TOKEN`
 Por defecto el workflow usa el `github.token` del propio workflow. Si existe el secret
-`PORTFOLIO_TOKEN`, se usa ese en su lugar (`secrets.PORTFOLIO_TOKEN || github.token`). Para
-saber si hace falta, mira la sección [Diagnóstico](#diagnóstico-del-token---probe).
+`PORTFOLIO_TOKEN`, se usa ese en su lugar (`secrets.PORTFOLIO_TOKEN || github.token`).
+
+**Estado actual (diagnóstico del 2026-11-30): no hace falta.** `github.token` lee sin errores
+pinnedItems, `portfolio.json`, history, checkSuites y los repos públicos. Queda **sin confirmar
+`workflowRun`**, porque ningún repo fijado tiene workflows todavía. Cuando
+`trazabilidad-cafe-cauca` (u otro fijado) tenga CI con ejecuciones, vuelve a lanzar el
+diagnóstico. Si en ese repo sigue saliendo `workflowRun no (0)`, crea `PORTFOLIO_TOKEN`. Ver
+[Diagnóstico](#diagnóstico-del-token---probe).
 
 ## Cada proyecto: `.github/portfolio.json`
 Los proyectos son los **repos fijados** en el perfil de GitHub, en su orden (el primero es el
@@ -122,6 +130,10 @@ errores GraphQL: ninguno
 Para comparar, ejecuta el diagnóstico en local con tu token personal (ver
 [Desarrollo local](#desarrollo-local)). Si las cifras coinciden, `github.token` alcanza.
 
+**Pendiente:** cuando un repo fijado tenga CI, lanza de nuevo el diagnóstico y mira su línea.
+`workflowRun sí (n)` confirma que `github.token` alcanza. `workflowRun no (0)` en un repo con
+ejecuciones en su pestaña Actions significa que hay que crear `PORTFOLIO_TOKEN`.
+
 ### Crear `PORTFOLIO_TOKEN`
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token.
@@ -165,6 +177,21 @@ Solo guarda los cuerpos de las respuestas.
 Para las capturas comparadas con el mockup (opcional): instala `requirements-dev.txt` y
 `python -m playwright install chromium`, construye con
 `--data tests\fixtures\data.mockup.json` y ejecuta `scripts\dev\screenshots.py`.
+
+Auditoría en navegador (opcional, mismos requisitos): `.venv\Scripts\python scripts\dev\audit.py`.
+Construye tres variantes desde la grabación (normal, con CI y con HTML malicioso en los datos)
+y comprueba en 1440/768/390 px y EN/ES:
+- peticiones solo al mismo origen y cero violaciones de CSP;
+- nombres de clase/ID del DOM final;
+- contraste AA, foco visible con Tab, movimiento reducido;
+- versión sin JS y escape de los datos.
+
+`tests/test_site_static.py` (parte de `pytest`, también en CI) vigila sin navegador las reglas
+de `CLAUDE.md`: CSP exacta, nada en línea, cero terceros, palabras prohibidas y traducciones
+completas.
+
+Dependabot (`.github/dependabot.yml`) propone cada lunes las actualizaciones de las GitHub
+Actions.
 
 ## Documentación
 - `CLAUDE.md`: reglas del proyecto.

@@ -106,3 +106,34 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
 - **En CI el build es estricto:** `WEB3FORMS_KEY` obligatoria si `contact` está visible y los PDF del
   CV obligatorios si `cv.mode` ≠ `off`. Hasta la fase 6 (CV), `cv.mode` debe ser `off`.
 - **Acciones por etiqueta mayor** (`@v4`, `@v5`, `@v3`); fijarlas por SHA se evalúa en la fase 5.
+- **Cierre del diagnóstico del token (2026-11-30, primera ejecución manual):** con `github.token` se
+  leen sin errores GraphQL pinnedItems (3), `portfolio.json` (3/3), history, checkSuites y los 6
+  repos públicos → **no se crea `PORTFOLIO_TOKEN`**. `workflowRun` queda **sin confirmar**: ningún
+  repo fijado tiene workflows. Cuando `trazabilidad-cafe-cauca` tenga CI se repite el diagnóstico;
+  si `workflowRun` sigue en 0 con ejecuciones existentes, se crea `PORTFOLIO_TOKEN`.
+
+## Implementación (fase 5)
+- **Guardia permanente `tests/test_site_static.py`** (corre en CI con el resto de pytest): CSP exacta
+  de `index.html` y `404.html`; sin `style=""`, `<style>`, manejadores `on*`, scripts en línea ni
+  `eval`; URLs externas solo a github.com, www.linkedin.com y api.web3forms.com (enlaces o destino del
+  formulario, nunca recursos); CSS sin `@import` ni `url()` externas; nombres de clase/ID (HTML, CSS y
+  los que genera el JS) sin palabras prohibidas por segmento; `en.json` y `es.json` con las mismas
+  claves y marcadores; toda clave usada existe; un h1, `main`, IDs únicos, svg decorativos con
+  `aria-hidden`, controles con `<label>`, `prefers-reduced-motion` y `:focus-visible` para todo
+  selector que quite el outline.
+- **Auditoría en navegador `scripts/dev/audit.py`** (solo desarrollo, Playwright): variantes normal,
+  con CI y hostil (HTML/JS en descripciones, stack y commits). Resultado al cerrar la fase: cero
+  peticiones externas, cero violaciones de CSP, contraste AA en todo el texto visible, 25 elementos
+  enfocables con outline, sin movimiento con `reduce`, versión sin JS completa en inglés y nada de la
+  API se interpreta como HTML.
+- **`.stack { overflow-wrap: anywhere }`:** la auditoría hostil mostró scroll horizontal a 390 px con
+  un nombre de tecnología largo sin espacios. Con los datos del mockup la captura queda idéntica píxel
+  a píxel (comprobado), así que no altera el diseño aprobado.
+- **Acciones actualizadas a Node 24:** `checkout@v7`, `setup-python@v7`, `upload-pages-artifact@v5`,
+  `deploy-pages@v5` (últimas estables marcadas "Latest" en sus repositorios oficiales). Cambios de
+  ruptura revisados: checkout v7 bloquea PR de forks en `pull_request_target`/`workflow_run` (no se
+  usan); setup-python v7 quita `pip-install` (no se usa); upload-pages-artifact ≥ v4 excluye dotfiles
+  (`_site` no tiene). La documentación oficial aún no muestra la pareja `upload-pages-artifact@v5` +
+  `deploy-pages@v5`; se valida con la primera ejecución.
+- **Etiquetas mayores + Dependabot en vez de SHA:** las cuatro acciones son de la organización
+  `actions` de GitHub. Dependabot (`github-actions`, semanal, agrupado) mantiene las versiones al día.
