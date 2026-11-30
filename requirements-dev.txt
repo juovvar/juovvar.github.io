@@ -1,4 +1,6 @@
 # Solo desarrollo local (el workflow NO lo instala).
-# Capturas y comprobación de la retícula: scripts/dev/screenshots.py
+# Capturas y retícula: scripts/dev/screenshots.py · auditoría: scripts/dev/audit.py
 # Tras instalar: python -m playwright install chromium
-playwright==1.48.0
+-r requirements-cv.txt
+# Verificación del texto de los PDF del CV: scripts/dev/check_cv_pdf.py
+pypdf==5.1.0

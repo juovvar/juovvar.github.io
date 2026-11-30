@@ -1,0 +1,3 @@
+# Generación del CV en PDF (cv.mode "auto"). El workflow lo instala solo con "auto".
+# Única fuente de la versión de Playwright: requirements-dev.txt la incluye con -r.
+playwright==1.48.0
