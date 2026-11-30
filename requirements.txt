@@ -1,0 +1,3 @@
+# Dependencias del build y de las pruebas (las instala el workflow).
+# El build solo usa la biblioteca estándar; pytest es para las pruebas.
+pytest==8.3.4

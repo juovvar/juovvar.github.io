@@ -1,0 +1,849 @@
+{
+  "format": 1,
+  "recordedAt": "2026-11-30T19:55:09Z",
+  "login": "juovvar",
+  "exchanges": [
+    {
+      "operation": "Pinned",
+      "variables": {
+        "login": "juovvar"
+      },
+      "response": {
+        "data": {
+          "user": {
+            "id": "U_kgDOBeguuQ",
+            "login": "juovvar",
+            "pinnedItems": {
+              "nodes": [
+                {
+                  "name": "trazabilidad-cafe-cauca",
+                  "isPrivate": false,
+                  "description": "Sistema web de trazabilidad para café proveniente de pequeños productores en el Cauca, Colombia, con roles de administrador, productor y catador.",
+                  "homepageUrl": "https://bitacora-cafetera.onrender.com/",
+                  "url": "https://github.com/juovvar/trazabilidad-cafe-cauca",
+                  "pushedAt": "2026-11-30T19:46:14Z",
+                  "licenseInfo": {
+                    "spdxId": "MIT"
+                  },
+                  "repositoryTopics": {
+                    "nodes": [
+                      {
+                        "topic": {
+                          "name": "flask"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "javascript"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "mongodb-atlas"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "pytest"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "python"
+                        }
+                      }
+                    ]
+                  },
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 656007,
+                        "node": {
+                          "name": "Python"
+                        }
+                      },
+                      {
+                        "size": 183206,
+                        "node": {
+                          "name": "JavaScript"
+                        }
+                      },
+                      {
+                        "size": 85051,
+                        "node": {
+                          "name": "CSS"
+                        }
+                      },
+                      {
+                        "size": 84080,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      }
+                    ]
+                  },
+                  "portfolio": {
+                    "text": "{\n  \"name\": \"Bitácora Cafetera\",\n  \"description_en\": \"Traceability system for coffee from small-scale producers in Cauca, Colombia, with admin, producer and cupper roles.\",\n  \"stack\": [\"Python\", \"Flask\", \"MongoDB Atlas\", \"JavaScript\", \"pytest\"]\n}\n"
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "oid": "f6033227e6e286063936383507478a5c2c9d8701",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "89450655e8c910b16fe5aa9d71a763bad3610d67",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "7824e45fb79dfdfda499617686188b0316ea8dc6",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "d289a6cfd5582621e4ee3a80fcc1249971dbc88d",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "91fc6250ecb6a173813ed28377336e55d63fae2b",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "b986951bb7308703040f84ffa5560559ecf40563",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "e822e23016466c776f377e0887ba5bbb95e17db9",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "be62d804236c879cb51030e6160d3e6142d5d798",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "659919583f781cc3bb62d17f72a79655115d8d26",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "31a199ed286fe28af3b6b41e46504c64ee1703d8",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "simulador",
+                  "isPrivate": false,
+                  "description": "Aplicación web desarrollada con Java 21 de un simulador de tablas de verdad.",
+                  "homepageUrl": "https://simulador-445j.onrender.com/",
+                  "url": "https://github.com/juovvar/simulador",
+                  "pushedAt": "2026-11-30T19:48:40Z",
+                  "licenseInfo": {
+                    "spdxId": "MIT"
+                  },
+                  "repositoryTopics": {
+                    "nodes": [
+                      {
+                        "topic": {
+                          "name": "css"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "html"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "http-server"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "java-21"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "javascript"
+                        }
+                      }
+                    ]
+                  },
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 35347,
+                        "node": {
+                          "name": "Java"
+                        }
+                      },
+                      {
+                        "size": 13765,
+                        "node": {
+                          "name": "CSS"
+                        }
+                      },
+                      {
+                        "size": 6346,
+                        "node": {
+                          "name": "JavaScript"
+                        }
+                      },
+                      {
+                        "size": 3435,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      },
+                      {
+                        "size": 753,
+                        "node": {
+                          "name": "Dockerfile"
+                        }
+                      }
+                    ]
+                  },
+                  "portfolio": {
+                    "text": "{\n  \"name\": \"Truth Table Simulator\",\n  \"description_en\": \"Propositional logic evaluator with its own HTTP server, no frameworks.\",\n  \"stack\": [\"Java 21\", \"Docker\", \"JavaScript\"]\n}\n"
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "oid": "fdfd49fc6a8449f6d500064480f6ba7d64f620a8",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "d9ddb3477caaaf4388d715142594f19c37bdb0ac",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "ba43e13e93c7137b068f5e4e80efebd28835f746",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "74a4ca7df8c087da25a0fdcbb3b0d87c7f871ba9",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "9ae880713fe896b14088dfc74e4188dcef80cb99",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "016e201c6c68f2730cf968109e8f8d324b4d6d0b",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "7d17cc645696301c2b36d26ce869502a4b9d5a60",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "8303fd804f77d59e4f711cd5a688e2e69de7cef5",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "9c80e567fa28a6f07504e993a810d45fb78816d9",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "eeee7d022fdbc9d87735d31446c1d701a96c18b8",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "biblioteca-digital",
+                  "isPrivate": false,
+                  "description": "Proyecto robusto desarrollado en PHP Nativo y MySQL enfocado en proporcionar una plataforma fluida y segura para la exploración, lectura y descarga de libros en línea, complementado con un sistema completo de gestión de usuarios y reseñas.",
+                  "homepageUrl": "biblioteca-digital.infinityfreeapp.com/",
+                  "url": "https://github.com/juovvar/biblioteca-digital",
+                  "pushedAt": "2026-11-30T19:50:19Z",
+                  "licenseInfo": {
+                    "spdxId": "MIT"
+                  },
+                  "repositoryTopics": {
+                    "nodes": [
+                      {
+                        "topic": {
+                          "name": "css"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "html"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "javascript-vanilla"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "mysql"
+                        }
+                      },
+                      {
+                        "topic": {
+                          "name": "php-native"
+                        }
+                      }
+                    ]
+                  },
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 98789,
+                        "node": {
+                          "name": "PHP"
+                        }
+                      },
+                      {
+                        "size": 4818,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      },
+                      {
+                        "size": 3086,
+                        "node": {
+                          "name": "Hack"
+                        }
+                      }
+                    ]
+                  },
+                  "portfolio": {
+                    "text": "{\n  \"name\": \"Biblioteca Digital\",\n  \"description_en\": \"Online reading platform with user accounts and book reviews.\",\n  \"stack\": [\"PHP\", \"MySQL\", \"JavaScript\"]\n}\n"
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "oid": "33d439478d23374cbcc15724bd4ec9410764e3ad",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "bb8ff2440f890358569d0321487fc984a3c8d8f7",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "oid": "abb5d00018e2213dbcbe471dfd634ed3f1ab95c2",
+                            "checkSuites": {
+                              "nodes": [
+                                {
+                                  "status": "QUEUED",
+                                  "conclusion": null,
+                                  "workflowRun": null
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "operation": "Repos",
+      "variables": {
+        "login": "juovvar",
+        "id": "U_kgDOBeguuQ",
+        "after": null
+      },
+      "response": {
+        "data": {
+          "user": {
+            "repositories": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "Y3Vyc29yOnYyOpK3dHJhemFiaWxpZGFkLWNhZmUtY2F1Y2HOV0wjWA=="
+              },
+              "nodes": [
+                {
+                  "name": "biblioteca-digital",
+                  "isFork": false,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 98789,
+                        "node": {
+                          "name": "PHP"
+                        }
+                      },
+                      {
+                        "size": 4818,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      },
+                      {
+                        "size": 3086,
+                        "node": {
+                          "name": "Hack"
+                        }
+                      }
+                    ]
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-30T19:50:19Z",
+                            "messageHeadline": "update (stack): portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-30T18:35:04Z",
+                            "messageHeadline": "add: portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-28T19:24:46Z",
+                            "messageHeadline": "release: v.1.1.0"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "Financial-GraphAttention",
+                  "isFork": true,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 60846,
+                        "node": {
+                          "name": "Python"
+                        }
+                      },
+                      {
+                        "size": 14612,
+                        "node": {
+                          "name": "Jupyter Notebook"
+                        }
+                      }
+                    ]
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-15T18:53:58Z",
+                            "messageHeadline": "Update README.md"
+                          },
+                          {
+                            "committedDate": "2026-10-19T03:11:18Z",
+                            "messageHeadline": "Anade mi_validacion: dataset S&P 500 y notebook de Colab para FinGAT"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "juovvar",
+                  "isFork": false,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": []
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-30T18:21:50Z",
+                            "messageHeadline": "README.md"
+                          },
+                          {
+                            "committedDate": "2026-11-28T19:39:02Z",
+                            "messageHeadline": "README.md"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "juovvar.github.io",
+                  "isFork": false,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 25792,
+                        "node": {
+                          "name": "CSS"
+                        }
+                      },
+                      {
+                        "size": 24968,
+                        "node": {
+                          "name": "JavaScript"
+                        }
+                      },
+                      {
+                        "size": 18157,
+                        "node": {
+                          "name": "Python"
+                        }
+                      },
+                      {
+                        "size": 12498,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      }
+                    ]
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-30T19:42:52Z",
+                            "messageHeadline": "fix(site): alinea contact__alt con la regla en tablet y móvil"
+                          },
+                          {
+                            "committedDate": "2026-11-30T17:53:42Z",
+                            "messageHeadline": "feat(site): front estático a partir del mockup con fuentes locales y …"
+                          },
+                          {
+                            "committedDate": "2026-11-30T17:00:55Z",
+                            "messageHeadline": "chore: estructura inicial, mockups aprobados y reglas para Claude Code"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "simulador",
+                  "isFork": false,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 35347,
+                        "node": {
+                          "name": "Java"
+                        }
+                      },
+                      {
+                        "size": 13765,
+                        "node": {
+                          "name": "CSS"
+                        }
+                      },
+                      {
+                        "size": 6346,
+                        "node": {
+                          "name": "JavaScript"
+                        }
+                      },
+                      {
+                        "size": 3435,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      },
+                      {
+                        "size": 753,
+                        "node": {
+                          "name": "Dockerfile"
+                        }
+                      }
+                    ]
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-30T19:48:39Z",
+                            "messageHeadline": "update (stack): portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-30T18:34:13Z",
+                            "messageHeadline": "add: portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-22T02:46:20Z",
+                            "messageHeadline": "update: README.md"
+                          },
+                          {
+                            "committedDate": "2026-11-22T02:40:49Z",
+                            "messageHeadline": "release: v1.1.0 - stable version"
+                          },
+                          {
+                            "committedDate": "2026-11-18T21:54:52Z",
+                            "messageHeadline": "Update README.md"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "name": "trazabilidad-cafe-cauca",
+                  "isFork": false,
+                  "isPrivate": false,
+                  "languages": {
+                    "edges": [
+                      {
+                        "size": 656007,
+                        "node": {
+                          "name": "Python"
+                        }
+                      },
+                      {
+                        "size": 183206,
+                        "node": {
+                          "name": "JavaScript"
+                        }
+                      },
+                      {
+                        "size": 85051,
+                        "node": {
+                          "name": "CSS"
+                        }
+                      },
+                      {
+                        "size": 84080,
+                        "node": {
+                          "name": "HTML"
+                        }
+                      }
+                    ]
+                  },
+                  "defaultBranchRef": {
+                    "target": {
+                      "history": {
+                        "nodes": [
+                          {
+                            "committedDate": "2026-11-30T19:46:14Z",
+                            "messageHeadline": "update (stack): portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-30T19:22:36Z",
+                            "messageHeadline": "chore: excluir del repo la maqueta exportada (11 MB)"
+                          },
+                          {
+                            "committedDate": "2026-11-30T18:33:07Z",
+                            "messageHeadline": "add: portfolio.json"
+                          },
+                          {
+                            "committedDate": "2026-11-29T04:26:56Z",
+                            "messageHeadline": "feat(avisos): autocierre de avisos informativos y limpieza de parámet…"
+                          },
+                          {
+                            "committedDate": "2026-11-29T03:56:41Z",
+                            "messageHeadline": "docs(readme): sección «Probar la demo» con entrada por botones, resta…"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

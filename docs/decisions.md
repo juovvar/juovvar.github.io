@@ -61,3 +61,30 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
 - **Traducciones en JSON** (`site/i18n/`), con marcadores `{n}`/`{date}` y plurales `_one`/`_other`.
 - **Desarrollo:** Python 3.12 en `.venv` (igual que CI). Playwright en `requirements-dev.txt`, que el
   workflow no instala; las capturas van a `.screenshots/` (ignorada por git).
+
+## Implementación (fase 3)
+- **Grabación real de la API (`--record`)** con `GH_RECORD_TOKEN`: formato
+  `{"format":1,"recordedAt","login","exchanges":[{operation,variables,response}]}`; `response` es solo
+  el cuerpo GraphQL. Antes de guardar se comprueba que el token no aparezca y que no haya ningún
+  `isPrivate: true`; si falla, no se escribe nada. Con `--fixture`, `generatedAt` = `recordedAt`
+  (build reproducible).
+- **Login:** `--login`, si no `GITHUB_REPOSITORY_OWNER`, si no `juovvar`. No se usa `viewer`
+  (en Actions sería el bot).
+- **`--probe` sustituye a la comparación local de tokens:** el GITHUB_TOKEN de Actions no se puede
+  imitar en local. `--probe` informa por repo qué se puede leer (pinnedItems, portfolio.json,
+  checkSuites/workflowRun, history) sin descripciones, textos, mensajes ni ids; los privados y los
+  ocultos salen como `pinned[n] (omitido)`. Se usará en el primer workflow de la fase 4.
+- **CI:** los últimos 10 commits; cuenta el primero con suites `COMPLETED` que tengan `workflowRun`.
+  Con la API real los repos no tienen Actions: sus suites están en `QUEUED` sin `workflowRun`
+  (apps instaladas) → `ci: none`. Los casos passing/failing de las pruebas se derivan de la grabación.
+- **topLanguages sin HTML, CSS ni SCSS** (`EXCLUDED_LANGUAGES`): describen maquetas y estilos, no el
+  trabajo; con ellos un repo con una maqueta exportada dominaba el ranking. Top 3 en % entero.
+- **`stack` opcional en `.github/portfolio.json`** (nombres visibles, en el orden del autor). Si falta:
+  topics → `scripts/stack_names.py` sin `html`, `css` ni `pytest` (`EXCLUDED_STACK_TOPICS`); sin topics,
+  lenguajes. portfolio.json solo admite `name`, `description_en` y `stack`; otra clave o un tipo
+  incorrecto hacen fallar el build.
+- **Demo:** `homepageUrl` sin esquema recibe `https://`; solo se aceptan http/https, si no `demo: null`.
+- **`SITE_CONFIG.activityExclude`** (opcional, por defecto `[]`): quita repos solo de `recentCommits` y
+  `topLanguages`; siguen contando en `publicRepos` y pueden estar fijados. Distinto de `hiddenRepos`,
+  que los borra de todo. Opcional para que las configuraciones existentes sigan siendo válidas.
+- **Mensajes de commit:** se usa `messageHeadline` tal como lo da GitHub (recorta con "…" los largos).
