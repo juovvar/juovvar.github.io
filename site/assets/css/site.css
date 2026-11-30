@@ -441,6 +441,9 @@ a.featured__link:hover { background: var(--color-surface); }
   .log__head > :nth-child(3) { display: none; }
   .contact__info, .contact .form { grid-column: 1 / -1; }
   .contact__info { padding-right: 0; }
+  /* .grid12 reserva 1px a la derecha; la dl.cells anidada lo recupera para
+     que su borde derecho caiga en la última marca de la regla. */
+  .contact__alt { margin-right: calc(-1 * var(--hairline)); }
   .contact__lead { max-width: 26ch; }
 }
 /* Móvil: una columna */
