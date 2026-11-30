@@ -1,0 +1,20 @@
+# Mantiene al día las GitHub Actions de .github/workflows/ (solo ese ecosistema).
+# Las dependencias de Python están fijadas a mano en requirements*.txt.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "America/Bogota"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+    groups:
+      actions:
+        patterns:
+          - "*"
