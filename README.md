@@ -57,7 +57,7 @@ Settings → Secrets and variables → Actions → pestaña **Variables**:
 |---|---|---|
 | `hiddenRepos` | lista de nombres | El repo no aparece en **ningún** dato publicado: proyectos, lenguajes, commits ni número de repos. |
 | `sections.activity` / `sections.contact` | `true` / `false` | Muestra u oculta la sección. Las visibles se renumeran. "Proyectos" siempre se muestra. |
-| `cv.mode` | `"off"` / `"manual"` / `"auto"` | `off`: sin botón ni PDF. `manual`/`auto`: exige `site/assets/cv/Juan-Jose-Oviedo-CV-EN.pdf` y `-ES.pdf`; si faltan, el build falla. |
+| `cv.mode` | `"off"` / `"auto"` | `off`: sin botón ni PDF, y el workflow no instala Playwright. `auto`: el workflow genera los dos PDF desde el secret `CV_DATA` (ver [CV](#cv)); si falta, es inválido o no cabe en una página, el build falla y Pages conserva la versión anterior. |
 | `activityExclude` | lista de nombres (opcional, `[]` por defecto) | Quita el repo solo de "commits recientes" y de los lenguajes. Sigue contando en el número de repos y puede estar fijado. |
 
 Las claves son exactas: una clave desconocida o un tipo incorrecto hacen fallar el build.
@@ -147,6 +147,55 @@ ejecuciones en su pestaña Actions significa que hay que crear `PORTFOLIO_TOKEN`
    vencimiento (GitHub también avisa por correo). Al vencer, el build falla con
    `HTTP 401: Bad credentials` y el sitio deja de actualizarse, pero el publicado sigue en
    línea. Para renovar: Regenerate token en la misma página y reemplaza el valor del secret.
+
+## CV
+La plantilla vive en `cv/` (`cv.html`, `cv.css`, `cv-a4.css`, `cv.js`) y **no se publica**.
+Al sitio solo llegan los PDF `assets/cv/Juan-Jose-Oviedo-CV-EN.pdf` y `-ES.pdf`, que el workflow
+genera en cada build con `cv.mode: "auto"`. Los datos reales **nunca están en el repo**:
+
+| Dónde | Archivo / secret | Contenido |
+|---|---|---|
+| Repo | `cv/cv.example.json` | Datos **ficticios** con el mismo esquema: plantilla y pruebas. |
+| Tu equipo | `cv/cv.local.json` | Tus datos reales. Está en `.gitignore`; guarda un respaldo fuera del repo. |
+| GitHub | secret `CV_DATA` | El mismo JSON, **minificado en una sola línea**. |
+
+El esquema lo define `scripts/cv_schema.py`: 1–4 proyectos con exactamente 2 viñetas por idioma,
+textos `en`/`es`, años de 4 dígitos o `[TODO …]`, URLs `https`, `"paper": "Letter"` o `"A4"`.
+Sus errores nombran solo la ruta del campo (`projects[1].bullets.es`), nunca el valor, porque
+los logs de Actions de este repo son públicos.
+
+### Crear o actualizar el secret `CV_DATA`
+1. Valida y copia tu JSON minificado al portapapeles. El comando no contiene tus datos y la
+   salida va directo al portapapeles, así que nada queda en la pantalla ni en el historial de
+   PowerShell:
+   ```powershell
+   .venv\Scripts\python scripts\cv_schema.py cv\cv.local.json --minify | Set-Clipboard
+   ```
+   Si el archivo no pasa la validación, no copia nada y lista las rutas que fallan.
+2. GitHub → Settings → Secrets and variables → Actions → pestaña **Secrets** →
+   New repository secret (o editar `CV_DATA`) → nombre `CV_DATA` → pega (Ctrl+V) → Add secret.
+   Es una sola línea: los acentos van escapados (`é` en vez de `é`), así que no hay problemas de codificación.
+3. Vacía el portapapeles: `Set-Clipboard -Value ' '`. Si usas el historial del portapapeles de
+   Windows (Win+V), borra también esa entrada.
+4. Ejecuta el workflow (Actions → Deploy → Run workflow) o espera al build diario.
+
+Alternativa sin portapapeles, si tienes `gh` autenticado:
+`.venv\Scripts\python scripts\cv_schema.py cv\cv.local.json --minify | gh secret set CV_DATA`
+
+### Ver y probar en local
+```powershell
+# Ver la plantilla (usa cv\cv.local.json; si no existe, cv\cv.example.json y lo indica en la barra)
+.venv\Scripts\python -m http.server            # → http://localhost:8000/cv/cv.html  (?lang=es)
+
+# Generar los PDF como en el workflow (requiere requirements-cv.txt + playwright install chromium)
+.venv\Scripts\python scripts\render_cv.py --out .screenshots\cv
+.venv\Scripts\python scripts\dev\check_cv_pdf.py .screenshots\cv    # una página, orden, fuentes, enlaces
+```
+`render_cv.py` valida los datos, copia la plantilla y los datos a una carpeta temporal fuera del
+repo, exige una página sin errores de consola ni de CSP y solo entonces escribe los PDF. Por
+defecto escribe en `_site/assets/cv/`. `site/assets/cv/` nunca se copia al sitio, así que un PDF
+local no se publica por error. Lo que se escriba como `[TODO …]` se resalta en pantalla (no en el
+PDF). `check_cv_pdf.py --show` imprime el texto extraído: úsalo solo en tu equipo.
 
 ## Desarrollo local
 Windows, PowerShell, Python 3.12 en `.venv`:

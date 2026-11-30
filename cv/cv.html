@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<!-- Plantilla del CV (no se publica). Ábrela con un servidor local desde la
+     raíz del repo: python -m http.server → http://localhost:8000/cv/cv.html
+     Sin terceros: fuentes de site/assets/fonts/, datos de cv.local.json (o cv.example.json). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<link rel="stylesheet" href="cv.css">
+<script type="module" src="cv.js"></script>
+</head>
+
+<body>
+<!-- Barra de herramientas: solo pantalla -->
+<div class="toolbar" role="toolbar" aria-label="CV tools">
+  <div class="toolbar__group">
+    <span class="toolbar__title" id="tb-title">Curriculum vitae</span>
+    <span class="fit" id="fit" aria-live="polite"></span>
+  </div>
+  <div class="toolbar__group">
+    <div class="lang" role="group" aria-label="Language" id="lang-group">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button type="button" class="print" id="print-btn">Print view</button>
+  </div>
+</div>
+
+<div class="desk">
+  <!-- Documento: una columna, orden lógico de lectura, todo texto real -->
+  <main class="sheet" id="sheet">
+    <header class="cv-head" id="cv-head"></header>
+    <div id="cv-body">
+      <!-- cv.js reemplaza este aviso. Si se queda, el CV se abrió como archivo
+           (file://) o sin JavaScript. -->
+      <div class="cv-section cv-error">
+        <p>If this message stays, open the CV through a local server from the repository root:</p>
+        <p lang="es">Si este mensaje no desaparece, abre la hoja de vida con un servidor local desde la raíz del repositorio:</p>
+        <p><code>python -m http.server</code> → <code>http://localhost:8000/cv/cv.html</code></p>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

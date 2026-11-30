@@ -1,0 +1,5 @@
+/* Papel A4. cv.js añade este archivo cuando los datos del CV tienen "paper": "A4".
+   Se usa un <link> porque la CSP (style-src 'self') no permite reescribir
+   un <style> en línea. */
+@page { size: A4; margin: 0; }
+:root { --page-w: 210mm; --page-h: 297mm; }

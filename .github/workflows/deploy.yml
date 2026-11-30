@@ -3,6 +3,7 @@
 #   vars.SITE_CONFIG      JSON validado por scripts/build_data.py (obligatoria)
 #   vars.WEB3FORMS_KEY    clave pública de Web3Forms (obligatoria si "contact" está visible)
 #   secrets.PORTFOLIO_TOKEN  opcional; si no existe se usa github.token (ver README)
+#   secrets.CV_DATA       datos del CV en JSON minificado (obligatorio con cv.mode "auto")
 # Los logs de este repo son públicos: ningún paso imprime datos sensibles.
 name: Deploy
 
@@ -40,6 +41,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements*.txt
 
       - name: Instalar dependencias
         run: python -m pip install -r requirements.txt
@@ -59,12 +61,39 @@ jobs:
           echo "Fuente del token: $TOKEN_SOURCE"
           python scripts/build_data.py --probe
 
+      # Con cv.mode "auto" valida CV_DATA (errores solo con rutas de campo) y deja
+      # cv_mode en las salidas del paso para decidir los pasos del CV.
       - name: Construir _site
+        id: build
         env:
           GITHUB_TOKEN: ${{ secrets.PORTFOLIO_TOKEN || github.token }}
           SITE_CONFIG: ${{ vars.SITE_CONFIG }}
           WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          CV_DATA: ${{ secrets.CV_DATA }}
         run: python scripts/build_data.py
+
+      # --- CV en PDF: solo con cv.mode "auto". Con "off" no se instala nada. ---
+      - name: Caché de los navegadores de Playwright
+        if: steps.build.outputs.cv_mode == 'auto'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements-cv.txt') }}
+
+      - name: Instalar Playwright y Chromium
+        if: steps.build.outputs.cv_mode == 'auto'
+        run: |
+          python -m pip install -r requirements-cv.txt
+          python -m playwright install --with-deps chromium
+
+      # Los datos van a una copia temporal fuera del repo; los PDF, directo a _site/.
+      # Si falla (datos inválidos o más de una página), no se despliega y Pages
+      # sigue sirviendo la versión anterior.
+      - name: Generar el CV
+        if: steps.build.outputs.cv_mode == 'auto'
+        env:
+          CV_DATA: ${{ secrets.CV_DATA }}
+        run: python scripts/render_cv.py --data-env CV_DATA --out _site/assets/cv
 
       - uses: actions/upload-pages-artifact@v5
         with:

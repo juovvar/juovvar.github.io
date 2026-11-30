@@ -34,17 +34,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cv_schema import CVError, parse_cv  # noqa: E402
 from stack_names import stack_from_topics  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SITE = ROOT / "site"
 DEFAULT_OUT = ROOT / "_site"
 
-CV_FILES = ("Juan-Jose-Oviedo-CV-EN.pdf", "Juan-Jose-Oviedo-CV-ES.pdf")
-CV_MODES = ("off", "manual", "auto")
+CV_MODES = ("off", "auto")
 HIDEABLE_SECTIONS = ("activity", "contact")
 # Configuración por defecto SOLO para desarrollo local (--data / --fixture).
-DEV_CONFIG = {"hiddenRepos": [], "sections": {"activity": True, "contact": True}, "cv": {"mode": "manual"},
+DEV_CONFIG = {"hiddenRepos": [], "sections": {"activity": True, "contact": True}, "cv": {"mode": "auto"},
               "activityExclude": []}
 
 # Lenguajes que GitHub cuenta pero que no describen el trabajo (maquetas,
@@ -74,7 +74,7 @@ def load_config(raw: str | None) -> dict:
     Forma exacta:
         {"hiddenRepos": ["repo", ...],
          "sections": {"activity": bool, "contact": bool},
-         "cv": {"mode": "off" | "manual" | "auto"},
+         "cv": {"mode": "off" | "auto"},
          "activityExclude": ["repo", ...]}          # opcional, por defecto []
 
     hiddenRepos: el repo no aparece en ningún dato publicado.
@@ -112,7 +112,10 @@ def load_config(raw: str | None) -> dict:
             raise BuildError(f"SITE_CONFIG.sections.{k} debe ser true o false.")
     expect_keys(cfg["cv"], ("mode",), ".cv")
     if cfg["cv"]["mode"] not in CV_MODES:
-        raise BuildError(f"SITE_CONFIG.cv.mode debe ser uno de {list(CV_MODES)}.")
+        hint = ""
+        if cfg["cv"]["mode"] == "manual":
+            hint = ' ("manual" ya no existe: los PDF se generan en el workflow con "auto")'
+        raise BuildError(f"SITE_CONFIG.cv.mode debe ser uno de {list(CV_MODES)}{hint}.")
     return cfg
 
 
@@ -614,9 +617,37 @@ def render_index(html: str, data: dict, config: dict, web3forms_key: str) -> str
     return html
 
 
+def check_cv_data(config: dict, strict: bool) -> None:
+    """Con cv.mode "auto", el CI necesita CV_DATA válido (lo usa render_cv.py después).
+
+    Se comprueba aquí, al principio, para fallar antes de construir nada. Los
+    mensajes nombran rutas de campo, nunca valores.
+    """
+    if config["cv"]["mode"] != "auto":
+        return
+    raw = os.environ.get("CV_DATA")
+    if not raw:
+        if strict:
+            raise BuildError("cv.mode=auto pero falta el secret CV_DATA.")
+        print("AVISO: cv.mode=auto: genera los PDF con scripts/render_cv.py (no se copian de site/).",
+              file=sys.stderr)
+        return
+    try:
+        parse_cv(raw)
+    except CVError as e:
+        raise BuildError(f"CV_DATA no pasa la validación: {'; '.join(e.problems)}") from None
+
+
+def write_step_outputs(config: dict) -> None:
+    """En Actions, deja cv_mode en $GITHUB_OUTPUT para que el workflow decida los pasos del CV."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"cv_mode={config['cv']['mode']}\n")
+
+
 def assemble(site_dir: Path, out_dir: Path, data: dict, config: dict, *, web3forms_key: str = "", strict: bool) -> None:
     """Copia site/ → out_dir/ de forma atómica e inyecta los datos."""
-    cv_on = config["cv"]["mode"] != "off"
     contact_on = config["sections"]["contact"]
 
     if contact_on and not web3forms_key:
@@ -625,21 +656,15 @@ def assemble(site_dir: Path, out_dir: Path, data: dict, config: dict, *, web3for
             raise BuildError(msg)
         print(f"AVISO: {msg}", file=sys.stderr)
 
-    if cv_on:
-        missing = [f for f in CV_FILES if not (site_dir / "assets" / "cv" / f).is_file()]
-        if missing:
-            msg = f"cv.mode={config['cv']['mode']} pero faltan los PDF en site/assets/cv/: {missing}"
-            if strict:
-                raise BuildError(msg)
-            print(f"AVISO: {msg}", file=sys.stderr)
-
     data = finalize_data(data, config)
     out_dir = out_dir.resolve()
     tmp = Path(tempfile.mkdtemp(prefix="_site.tmp-", dir=out_dir.parent))
     try:
+        # site/assets/cv/ nunca se copia: los PDF los genera render_cv.py directamente
+        # en _site/assets/cv/ (cv.mode "auto"). Así un PDF local nunca se publica por error.
         def ignore(dirpath, names):
             skip = {n for n in names if n == ".gitkeep"}
-            if not cv_on and Path(dirpath).resolve() == (site_dir / "assets").resolve():
+            if Path(dirpath).resolve() == (site_dir / "assets").resolve():
                 skip.add("cv")
             return skip
 
@@ -698,7 +723,8 @@ def main(argv=None) -> int:
         else:
             config = load_config(os.environ.get("SITE_CONFIG"))
 
-        strict = False
+        strict = not (args.data or args.fixture)
+        check_cv_data(config, strict)
         if args.data:
             data = json.loads(args.data.read_text(encoding="utf-8"))
             if not isinstance(data, dict) or "generatedAt" not in data:
@@ -712,12 +738,12 @@ def main(argv=None) -> int:
             raw = GitHubClient(transport).fetch(recording.get("login") or login)
             data = transform(raw, config, recording["recordedAt"])   # reproducible
         else:
-            strict = True
             raw = GitHubClient(UrllibTransport(os.environ.get("GITHUB_TOKEN", ""))).fetch(login)
             data = transform(raw, config, now_iso())
 
         assemble(args.site, args.out, data, config,
                  web3forms_key=os.environ.get("WEB3FORMS_KEY", ""), strict=strict)
+        write_step_outputs(config)
     except BuildError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

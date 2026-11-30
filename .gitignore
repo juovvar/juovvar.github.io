@@ -21,3 +21,8 @@ Thumbs.db
 
 # Capturas de verificación (scripts/dev/screenshots.py)
 .screenshots/
+
+# CV: datos reales y PDF nunca van al repo
+cv/cv.json
+cv/cv.local.json
+site/assets/cv/*.pdf

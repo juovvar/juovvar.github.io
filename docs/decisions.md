@@ -40,8 +40,9 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
 ## CV
 - Documento aparte: claro, una página, una columna, apto para ATS, títulos estándar sin números.
 - Pensado para los ~7 s de revisión: nombre, rol, proyectos con año, formación y palabras clave.
-- `cv.mode`: `off` (sin botón ni PDF publicados) | `manual` (PDF subidos a mano, fase 1) |
-  `auto` (generado con Playwright y propuesto por pull request, fase 2).
+- `cv.mode`: `off` (sin botón ni PDF publicados) | `auto` (PDF generados en el workflow con
+  Playwright). El modo `manual` y la propuesta por pull request se descartaron: ver
+  "Rediseño del CV".
 
 ## Implementación (fase 2)
 - **Nombres prohibidos por palabra:** la lista de CLAUDE.md se aplica a segmentos separados por
@@ -103,8 +104,8 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
   (`PORTFOLIO_TOKEN` o `github.token`), nunca su valor.
 - **Logs públicos:** sin `SITE_CONFIG` válida, `--probe` no imprime ningún nombre de repo (no sabe
   cuáles están ocultos). Con ella, solo los públicos no ocultos. El workflow le pasa `SITE_CONFIG`.
-- **En CI el build es estricto:** `WEB3FORMS_KEY` obligatoria si `contact` está visible y los PDF del
-  CV obligatorios si `cv.mode` ≠ `off`. Hasta la fase 6 (CV), `cv.mode` debe ser `off`.
+- **En CI el build es estricto:** `WEB3FORMS_KEY` obligatoria si `contact` está visible y, desde el
+  rediseño del CV, `CV_DATA` válido si `cv.mode` es `auto`.
 - **Acciones por etiqueta mayor** (`@v4`, `@v5`, `@v3`); fijarlas por SHA se evalúa en la fase 5.
 - **Cierre del diagnóstico del token (2026-11-30, primera ejecución manual):** con `github.token` se
   leen sin errores GraphQL pinnedItems (3), `portfolio.json` (3/3), history, checkSuites y los 6
@@ -137,3 +138,53 @@ Registro de lo decidido y por qué. Las nuevas decisiones se agregan al final.
   `deploy-pages@v5`; se valida con la primera ejecución.
 - **Etiquetas mayores + Dependabot en vez de SHA:** las cuatro acciones son de la organización
   `actions` de GitHub. Dependabot (`github-actions`, semanal, agrupado) mantiene las versiones al día.
+
+## Implementación (fase 6 · CV)
+- **Base: `docs/design/cv.mockup.html` simplificado** (sin números de sección, Mono solo en fechas, sin
+  subrayados, 2 viñetas por proyecto, contacto en dos líneas). Producción: `cv/cv.html` + `cv.css` +
+  `cv.js` (módulo); fuentes de `site/assets/fonts/` (sin Google Fonts).
+- **CSP del CV:** `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self';
+  img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none';
+  frame-src 'none'`. `connect-src 'self'` es para el `fetch` de los datos.
+- **Papel por `<link>`:** Letter en `cv.css`; si los datos piden A4, `cv.js` añade `cv-a4.css`. El mockup
+  reescribía un `<style>` y fijaba variables con `style.setProperty`; eso se sustituye por archivos y
+  por la clase `.page-probe` en `checkFit()`, sin estilos en línea.
+- **Aviso estático en `cv.html`:** si el CV se abre como `file://` (los módulos ES se bloquean) o sin JS,
+  se queda visible un aviso con `python -m http.server` → `http://localhost:8000/cv/cv.html`. `cv.js`
+  lo reemplaza al cargar, o muestra su propio aviso si los datos no cargan.
+- **Cursos sin año:** proveedor y estado en Sans dentro del texto ("Udemy · In progress" / "Udemy ·
+  En curso"); la columna de la derecha (Mono) queda solo para fechas. `status`: `inProgress` | `done`.
+  Los nombres de los cursos van tal como aparecen en Udemy (no se traducen).
+- **Datos reales del CV:** no están en el repo (ver `cv/cv.local.json`, ignorado por git, y el secret
+  `CV_DATA`). El año de cada proyecto lo da Juan; nunca se deriva de `createdAt`.
+- **Verificación:** `scripts/render_cv.py` (Playwright, `preferCSSPageSize`, `printBackground`) exige
+  una página y cero errores; `scripts/dev/check_cv_pdf.py` (pypdf, solo en `requirements-dev.txt`)
+  comprueba tamaño, orden del texto con los títulos estándar, fuentes IBM Plex incrustadas y enlaces.
+  `tests/test_site_static.py` cubre también `cv/`.
+
+## Rediseño del CV (datos fuera del repo)
+- **Los datos reales nunca entran al repo:** `cv/cv.local.json` (ignorado por git) en local y el
+  secret `CV_DATA` en CI. `cv/cv.json` desaparece. `cv/cv.example.json` tiene datos ficticios con el
+  mismo esquema y sirve de plantilla y para las pruebas. Una prueba compara sus campos
+  identificativos con `cv.local.json` cuando existe; si no, comprueba una lista de identificadores
+  ya públicos.
+- **`CV_DATA` es un secret, no una variable:** las variables se ven en la configuración del repo y
+  los secrets se enmascaran en el log. Va minificado en una línea y en ASCII
+  (`cv_schema.py --minify`), para que el pegado no rompa ni la codificación ni el enmascarado.
+- **Esquema estricto (`scripts/cv_schema.py`):** las claves son exactas. Los errores dan solo la ruta
+  del campo, nunca el valor, y un JSON roto da línea y columna, sin el contenido.
+- **Solo `off` | `auto`:** `manual` se elimina; un `SITE_CONFIG` con `manual` falla con un mensaje
+  que lo explica. `site/assets/cv/` nunca se copia a `_site`: los PDF los escribe `render_cv.py`
+  directamente en `_site/assets/cv/`, así que un PDF local no puede publicarse por error.
+- **Orden en el workflow:** `build_data.py` valida `CV_DATA` antes de llamar a la API y deja
+  `cv_mode` en `$GITHUB_OUTPUT`. Solo con `auto` se restaura la caché de Chromium
+  (`actions/cache@v6`, clave por `requirements-cv.txt`), se instala Playwright y se genera el CV.
+  Si falla cualquier paso (falta el secret, datos inválidos o más de una página), no se sube el
+  artefacto y Pages sigue sirviendo la versión anterior.
+- **Copia temporal:** `render_cv.py` copia la plantilla y las fuentes a un directorio temporal, escribe
+  ahí los datos como `cv.local.json`, sirve esa carpeta en `127.0.0.1` y la borra al terminar.
+  Los errores de consola se cuentan; su texto solo sale con `--verbose` (en local).
+- **Una sola versión de Playwright:** `requirements-cv.txt` (`playwright==1.48.0`, la que ya tenía
+  `requirements-dev.txt` y la instalada en `.venv`), y `requirements-dev.txt` la incluye con `-r`.
+- **Nombre en el título:** `cv.html` y `cv.js` ya no llevan el nombre fijo: el título del documento
+  sale de `name` en los datos.

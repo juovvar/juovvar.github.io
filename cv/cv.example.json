@@ -1,0 +1,76 @@
+{
+  "paper": "Letter",
+  "name": "Ana Ejemplo Ruiz",
+  "role": {
+    "en": "Software developer · Example role line",
+    "es": "Desarrolladora de software · Línea de rol de ejemplo"
+  },
+  "contact": {
+    "location": "Ciudad Ejemplo, País Ejemplo",
+    "email": "ana@example.com",
+    "web": "https://example.com",
+    "github": "https://github.com/example",
+    "linkedin": "https://www.linkedin.com/in/example"
+  },
+  "summary": {
+    "en": "Fictitious profile used as a template and in tests. Replace it with your own data in cv/cv.local.json, which never goes into the repository.",
+    "es": "Perfil ficticio que sirve de plantilla y para las pruebas. Reemplázalo con tus datos en cv/cv.local.json, que nunca va al repositorio."
+  },
+  "projects": [
+    {
+      "name": "Inventario Demo",
+      "year": "2025",
+      "stack": ["Python", "FastAPI", "PostgreSQL"],
+      "repo": "https://github.com/example/inventario-demo",
+      "demo": "https://inventario.example.com/",
+      "bullets": {
+        "en": [
+          "Example inventory system with roles for admins and warehouse staff.",
+          "Example bullet about tests, validation and deployment."
+        ],
+        "es": [
+          "Sistema de inventario de ejemplo con roles de administración y bodega.",
+          "Viñeta de ejemplo sobre pruebas, validación y despliegue."
+        ]
+      }
+    },
+    {
+      "name": "Agenda Ficticia",
+      "year": "2024",
+      "stack": ["Java 17", "Spring Boot"],
+      "repo": "https://github.com/example/agenda-ficticia",
+      "demo": null,
+      "bullets": {
+        "en": [
+          "Example scheduling API with authentication.",
+          "Example bullet about architecture decisions."
+        ],
+        "es": [
+          "API de agenda de ejemplo con autenticación.",
+          "Viñeta de ejemplo sobre decisiones de arquitectura."
+        ]
+      }
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "Java", "SQL"],
+    "databases": ["PostgreSQL", "SQLite"],
+    "tools": ["Git", "Docker"]
+  },
+  "education": [
+    {
+      "degree": { "en": "Example degree (in progress)", "es": "Carrera de ejemplo (en curso)" },
+      "school": "Universidad de Ejemplo",
+      "place": "Ciudad Ejemplo",
+      "dates": "2023 – 2027"
+    }
+  ],
+  "courses": [
+    { "name": "Curso de ejemplo de bases de datos", "provider": "Plataforma Ejemplo", "status": "done", "year": "2024" },
+    { "name": "Curso de ejemplo de pruebas automatizadas", "provider": "Plataforma Ejemplo", "status": "inProgress" }
+  ],
+  "spokenLanguages": [
+    { "name": { "en": "Spanish", "es": "Español" }, "level": { "en": "Native", "es": "Nativo" } },
+    { "name": { "en": "English", "es": "Inglés" }, "level": { "en": "C1 (example)", "es": "C1 (ejemplo)" } }
+  ]
+}

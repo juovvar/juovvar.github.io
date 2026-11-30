@@ -319,3 +319,87 @@ def test_css_respects_reduced_motion_and_focus():
             for s in sels:
                 base = re.sub(r":focus$", "", s)
                 assert f"{base}:focus-visible" in visible, f"'{s}' quita el outline sin :focus-visible propio"
+
+
+# ---------------------------------------------------------------------------
+# cv/ (plantilla del CV: no se publica, pero sigue las mismas reglas)
+# ---------------------------------------------------------------------------
+CV_DIR = ROOT / "cv"
+CV_HTML = CV_DIR / "cv.html"
+CV_JS = sorted(CV_DIR.glob("*.js"))
+CV_CSS = sorted(CV_DIR.glob("*.css"))
+LOCAL_HELP_URL = "http://localhost:8000/cv/cv.html"     # texto de ayuda, no es un recurso
+CSP_CV = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
+          "connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'")
+
+
+def test_cv_files_exist():
+    assert CV_HTML.is_file() and CV_JS and CV_CSS
+    assert {p.name for p in CV_CSS} == {"cv.css", "cv-a4.css"}
+
+
+def test_cv_csp_is_exact():
+    metas = [a for t, a in parse(CV_HTML)
+             if t == "meta" and a.get("http-equiv", "").lower() == "content-security-policy"]
+    assert len(metas) == 1 and metas[0]["content"] == CSP_CV
+
+
+def test_cv_html_has_no_inline_styles_scripts_or_external_resources():
+    for tag, attrs in parse(CV_HTML):
+        assert "style" not in attrs, f"cv.html: atributo style en <{tag}>"
+        assert not [a for a in attrs if a.startswith("on")], f"cv.html: manejador en línea en <{tag}>"
+        assert tag not in ("style", "iframe", "embed", "object", "frame"), f"cv.html: <{tag}>"
+        if tag == "script":
+            assert attrs.get("type") == "module" and attrs.get("src") == "cv.js"
+        for ref in filter(None, [attrs.get("src"), attrs.get("href") if tag == "link" else None]):
+            assert not re.match(r"^([a-z]+:)?//", ref, re.I), f"cv.html: recurso externo {ref}"
+    text = read(CV_HTML)
+    for m in re.finditer(r"<script\b[^>]*>(.*?)</script>", text, re.S | re.I):
+        assert not m.group(1).strip(), "cv.html: <script> con código en línea"
+    assert not [u for u in _urls(text) if u not in XML_NAMESPACES | {LOCAL_HELP_URL}], "cv.html: URL externa"
+
+
+@pytest.mark.parametrize("path", CV_JS, ids=rel)
+def test_cv_js_no_inline_styles_handlers_or_external_requests(path):
+    text = read(path)
+    assert not re.search(r"\sstyle=", text) and ".style." not in text, f"{rel(path)}: estilos en línea"
+    assert not re.search(r"\son[a-z]+=", text), f"{rel(path)}: manejadores en línea"
+    assert not re.search(r"\beval\(|new Function\(", text)
+    assert "<style" not in text and "<iframe" not in text and "<script" not in text
+    assert not [u for u in _urls(text) if u != LOCAL_HELP_URL], f"{rel(path)}: URL externa en el código"
+    # Solo pide archivos propios: los datos (local o ejemplo) y cv-a4.css
+    requested = sorted(re.findall(r"""(?:new URL|\bget)\(["']([^"']+\.(?:json|css|js))["']""", text))
+    assert requested == ["cv-a4.css", "cv.example.json", "cv.local.json"]
+
+
+@pytest.mark.parametrize("path", CV_CSS, ids=rel)
+def test_cv_css_loads_nothing_external(path):
+    text = read(path)
+    assert "@import" not in text
+    for ref in re.findall(r"url\(\s*['\"]?([^'\")]+)", text):
+        assert not re.match(r"^([a-z]+:)?//", ref, re.I), f"{rel(path)}: url({ref}) externa"
+        if not ref.startswith("data:"):
+            assert (path.parent / ref).resolve().is_file(), f"{rel(path)}: url({ref}) no existe"
+            assert ref.startswith("../site/assets/fonts/") and ref.endswith(".woff2")
+
+
+def test_cv_names_have_no_forbidden_words():
+    names = [*_html_names(CV_HTML)]
+    for p in CV_JS:
+        names += list(_js_names(read(p)))
+    for p in CV_CSS:
+        names += list(_css_names(read(p)))
+    assert {"cv-project__name", "cv-entry__date", "sheet", "toolbar", "page-probe"} <= set(names)
+    bad = sorted({n for n in names if bad_segments(n)})
+    assert not bad, f"cv/: nombres prohibidos {bad}"
+
+
+def _cv_i18n_keys(lang):
+    text = read(CV_DIR / "cv.js")
+    block = re.search(rf"\n  {lang}: \{{(.*?)\n  \}}", text, re.S).group(1)
+    return set(re.findall(r"\b(\w+):", re.sub(r"`[^`]*`|\"[^\"]*\"", "", block)))
+
+
+def test_cv_ui_texts_have_same_keys_in_en_and_es():
+    en, es = _cv_i18n_keys("en"), _cv_i18n_keys("es")
+    assert len(en) > 15 and en == es

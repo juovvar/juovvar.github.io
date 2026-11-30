@@ -67,7 +67,7 @@ def repo(rec, name):
 
 
 def config(**over):
-    cfg = {"hiddenRepos": [], "sections": {"activity": True, "contact": True}, "cv": {"mode": "manual"}}
+    cfg = {"hiddenRepos": [], "sections": {"activity": True, "contact": True}, "cv": {"mode": "auto"}}
     cfg.update(over)
     return bd.load_config(json.dumps(cfg))
 
@@ -204,7 +204,7 @@ def test_transform_real_recording(rec):
 
 def test_hidden_repo_absent_from_every_published_field(tmp_path, rec):
     code, out = build(tmp_path, rec, {"hiddenRepos": ["Simulador"],     # sin distinguir mayúsculas
-                                      "sections": {"activity": True, "contact": True}, "cv": {"mode": "manual"}})
+                                      "sections": {"activity": True, "contact": True}, "cv": {"mode": "auto"}})
     assert code == 0
     data = published_data(out)
     assert "simulador" not in json.dumps(data).lower()
@@ -448,7 +448,7 @@ def test_activity_exclude_must_be_list_of_names():
     "",
     "{not json",
     "[]",
-    '{"hiddenRepos": [], "sections": {"activity": true, "contact": true}, "cv": {"mode": "manual"}, "extra": 1}',
+    '{"hiddenRepos": [], "sections": {"activity": true, "contact": true}, "cv": {"mode": "auto"}, "extra": 1}',
     '{"hiddenRepos": [], "sections": {"activity": true, "contact": true}, "cv": {"mode": "maybe"}}',
     '{"hiddenRepos": [], "sections": {"activity": true, "contact": true, "projects": true}, "cv": {"mode": "off"}}',
     '{"hiddenRepos": [], "sections": {"activity": "yes", "contact": true}, "cv": {"mode": "off"}}',
@@ -585,7 +585,7 @@ def test_cv_off_removes_pdf_link_and_assets(tmp_path, rec):
 
 def test_hidden_section_removed_and_renumbered(tmp_path, rec):
     code, out = build(tmp_path, rec, {"hiddenRepos": [], "sections": {"activity": False, "contact": True},
-                                      "cv": {"mode": "manual"}})
+                                      "cv": {"mode": "auto"}})
     assert code == 0
     html = (out / "index.html").read_text(encoding="utf-8")
     assert 'id="activity"' not in html
