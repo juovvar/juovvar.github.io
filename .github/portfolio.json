@@ -1,0 +1,5 @@
+{
+  "name": "Portfolio",
+  "description_en": "Self-updating portfolio: data from the GitHub API, built and deployed with GitHub Actions, tested with pytest and Playwright.",
+  "stack": ["Python", "JavaScript", "GitHub Actions", "pytest", "Playwright"]
+}
