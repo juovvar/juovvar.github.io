@@ -38,6 +38,7 @@ CSP_404 = ("default-src 'self'; script-src 'self'; style-src 'self'; font-src 's
 # Únicos destinos externos permitidos: enlaces normales (navegación del usuario)
 # y el envío del formulario. Ninguno se carga como recurso.
 ALLOWED_LINK_HOSTS = {"github.com", "www.linkedin.com", "api.web3forms.com"}
+SITE_HOST = "juovvar.github.io"
 XML_NAMESPACES = {"http://www.w3.org/2000/svg"}
 
 
@@ -138,8 +139,9 @@ def test_only_allowed_external_urls(path):
             continue
         host = re.match(r"https?://([^/?#:]+)", url).group(1).lower()
         assert url.startswith("https://"), f"{rel(path)}: URL sin https: {url}"
+        if host == SITE_HOST:
+            continue  # URL del propio sitio
         assert host in ALLOWED_LINK_HOSTS, f"{rel(path)}: destino externo no permitido: {url}"
-
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=rel)
 def test_no_external_resources_loaded(path):
