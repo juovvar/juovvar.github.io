@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://juovvar.github.io/sitemap.xml
